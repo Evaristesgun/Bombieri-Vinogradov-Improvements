@@ -15,7 +15,14 @@ jobs:
     name: Build and check axioms
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses the SHA-256 object format, which actions/checkout cannot fetch.
+      # `git clone` detects the format from the remote.
+      - name: Check out the repository
+        run: |
+          git clone --depth 1 --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" .
+          git fetch --depth 1 origin "${GITHUB_REF}"
+          git checkout --detach FETCH_HEAD
+          git log --oneline -1
 
       - name: Build the Lean project
         uses: leanprover/lean-action@v1
