@@ -1,0 +1,45 @@
+POWERS | exact rational arithmetic throughout
+column | least boundary or nonzero-mode saving = 23/1000000
+graph | 66 sigma = 561/62500 < 4u = 121/12500
+model | available U3 savings = ['17/1000000', '1/40000', '27/1600000']
+amplification | triple exponent 1259/60 < 22, powers 1/150, 1/75, 3/100, final 1/300
+rational phases | BC exponent < 1.9587, total at most 19991/10000
+endpoints | eta=1/100000000 < theta=101/10000000000 < delta=51/5000000000 < lambda/48=1/96000000
+proposed level = 50000001/100000000
+short deduction | original H bit lengths [36, 67, 205, 680, 1968, 4890], A1 bit length 4890
+CHANGES OF BASIS | complements, CRT, line coordinates and directions
+P= 5  matrices=936  pairs=353  CRT=706  directions=900
+P= 7  matrices=1792  pairs=637  CRT=1274  directions=2376
+P=11  matrices=3936  pairs=1080  CRT=2160  directions=5572
+P=13  matrices=5464  pairs=1277  CRT=2554  directions=7264
+P=17  matrices=9048  pairs=1751  CRT=3502  directions=10676
+LOCAL PHASE | eight differences with poles set to zero
+P= 7  admissible=381/2401  zeros=365  complete box=5215044/282475249
+P=11  admissible=3941/14641  zeros=2645  complete box=1368390340/25937424601
+P=13  admissible=9201/28561  zeros=5265  complete box=9774042768/137858491849
+P=17  admissible=34601/83521  zeros=15145  complete box=203528900864/2015993900449
+P=19  admissible=59061/130321  zeros=21445  complete box=646259855652/6131066257801
+GRAPH | common affine label calculation over exact rationals
+checked 561 simultaneous label lifts
+FOURIER | direct sums versus the mixed cube, both Cauchy steps and shift measures
+p=5 cube and point masses agree, 147 signed edge identities
+p=7 cube and point masses agree, 147 signed edge identities
+p=11 cube and point masses agree, 147 signed edge identities
+p=13 cube and point masses agree, 147 signed edge identities
+LOCAL CHARACTER INPUT | roots at prime powers and Boolean minors
+monic quadratics checked=42231, all 21 pairwise minors admit a unit
+AMPLIFICATION | complete finite counts with signed numerators
+surviving pairs=120352, negative minors=60176, gcd(g,st)>1=44940, free k' examples=53332
+RATIONAL PHASE | progression, CRT, support and harmonic denominator
+checked 57420 phases including 1810 zero modes and 916 pairs with z>k
+TWO U3 NORMS | complete sums over four independent directions
+checked 160 weighted complete sums without floating point
+LOCAL MASS | CRT on assigned prime powers and LCM divisibility
+checked 196 conditional counts and 12800 LCM weights
+LABELS | quadratic classes at the common denominator
+checked 3980 quadratics, 1488 with gcd(q,Q)>1
+APPENDIX B | dimension and power sum bounds
+gluing | log2(1 / eta_out) <= 1447401114118455110483288944964706864072715925382943001128025768830171729832 < 2**250
+GLUING | partial maps on cyclic groups, all increments including zero
+checked 48033 base pairs, 8450 admissible glued cubes
+PASS | finite identities and power checks, not an asymptotic proof

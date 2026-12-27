@@ -1,0 +1,31 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+SRFSDB+CMBX10                        Type 1            Builtin          yes yes yes     84  0
+BWVMMS+CMR8                          Type 1            Builtin          yes yes yes     85  0
+ASXOBG+CMCSC10                       Type 1            Builtin          yes yes yes     86  0
+VTBFUD+CMMI8                         Type 1            Builtin          yes yes yes     87  0
+RSEAFS+CMEX8                         Type 1            Builtin          yes yes yes     88  0
+EFQRNK+CMMI6                         Type 1            Builtin          yes yes yes     89  0
+ZJYZQV+CMSY6                         Type 1            Builtin          yes yes yes     90  0
+RLYFJQ+CMR5                          Type 1            Builtin          yes yes yes     91  0
+RHUHDD+CMMI5                         Type 1            Builtin          yes yes yes     92  0
+YDNETD+CMSY5                         Type 1            Builtin          yes yes yes     93  0
+ISJAGX+CMR6                          Type 1            Builtin          yes yes yes     94  0
+EUKZDL+CMSY8                         Type 1            Builtin          yes yes yes     95  0
+CEMERV+CMR10                         Type 1            Builtin          yes yes yes     97  0
+TAVABM+CMTI8                         Type 1            Builtin          yes yes yes     98  0
+QHXMUI+CMR7                          Type 1            Builtin          yes yes yes     99  0
+OZFFNS+CMMI10                        Type 1            Builtin          yes yes yes    137  0
+TIRCJO+CMSY10                        Type 1            Builtin          yes yes yes    138  0
+TZUAMT+CMEX10                        Type 1            Builtin          yes yes yes    139  0
+MNJUKI+CMMI7                         Type 1            Builtin          yes yes yes    140  0
+KYMDNO+CMSY7                         Type 1            Builtin          yes yes yes    141  0
+EYNEGT+CMTI10                        Type 1            Builtin          yes yes yes    142  0
+YWRRSQ+MSBM10                        Type 1            Builtin          yes yes yes    143  0
+YFDMLW+MSBM7                         Type 1            Builtin          yes yes yes    179  0
+TMHVPV+MSAM10                        Type 1            Builtin          yes yes yes    194  0
+PJKCGO+CMBX7                         Type 1            Builtin          yes yes yes    207  0
+PVUSST+EUFM10                        Type 1            Builtin          yes yes yes    306  0
+AUVGAC+CMSS8                         Type 1            Builtin          yes yes yes    383  0
+HVIIAG+CMEX7                         Type 1            Builtin          yes yes yes    523  0
+LNXBRM+CMBX8                         Type 1            Builtin          yes yes yes    545  0

@@ -1,0 +1,7 @@
+Section 10 | Complete averages of D_q and P_R with e(hm/k)
+q=1..48, R=1..12, k=1..R, selected a and n, all reduced h
+Full projectors = 184
+Nonunit n = 26208
+Unit n, k divides q = 18014
+Unit n, k does not divide q = 39394
+PASS | 83616 finite marginal tests over integers

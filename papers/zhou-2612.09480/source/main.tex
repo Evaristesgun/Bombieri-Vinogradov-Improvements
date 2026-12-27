@@ -1,0 +1,2470 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{
+  pdftitle={Third-order uniformity and primes in a fixed residue class},
+  pdfauthor={William Zhou},
+  pdfsubject={Analytic number theory},
+  pdfkeywords={Bombieri-Vinogradov theorem, primes in arithmetic progressions, Gowers norms}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\ov}{\overline}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\lgx}{\log_2}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\arxref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Third-order uniformity and primes in a fixed residue class]%
+{Third-order uniformity and primes in a fixed residue class}
+\author{William Zhou}
+\subjclass[2020]{Primary 11N13, 11N36. Secondary 11B30, 11L07}
+\keywords{Bombieri--Vinogradov theorem, primes in arithmetic progressions,
+Gowers norms, bilinear forms}
+\begin{document}
+\begin{abstract}
+For a fixed nonzero integer $a$ we give an argument for the estimate
+\[
+  \sum_{\substack{q\le x^{1/2+10^{-8}}\\(q,a)=1}}
+  \max_{2\le y\le x}
+  \left|\pi(y;q,a)-\frac{\pi(y)}{\varphi(q)}\right|
+  \ll_{a,A} x(\log x)^{-A}
+\]
+for each $A>0$. We use the amplification of Pouly in the form
+corrected by Li. A Fourier expansion in the complementary column
+of a matrix of prescribed determinant separates the terms requiring
+additive uniformity from those admitting cancellation at an auxiliary
+prime. Only four linear forms remain in the zero mode. We estimate
+the resulting third-order Gowers average of a convolution by counting
+equal frequencies in a bipartite graph.
+\end{abstract}
+\maketitle
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+Let $\pi(y;q,a)$ count primes $p\le y$ with $p\equiv a\pmod q$,
+and put $\psi(y;q,a)=\sum_{n\le y,\ n\equiv a\bmod q}\Lambda(n)$.
+The Bombieri--Vinogradov theorem \cite{Bom,Vin} allows the
+residue class to vary with the modulus and gives an arbitrary
+logarithmic saving up to $x^{1/2}(\log x)^{-B}$, where $B$ depends
+on the saving. We consider a single integer $a$ throughout the
+sum over moduli. In this setting one can exploit the equation
+$mn-a=qr$ with the same constant term in different congruences.
+
+\begin{thm}\label{main}
+Fix $a\in\Z\setminus\{0\}$ and $A>0$. For $x\ge3$ and
+$0<\eta<1/96{,}000{,}000$ one has
+\begin{equation}\label{primebound}
+ \sum_{\substack{q\le x^{1/2+\eta}\\(q,a)=1}}
+ \max_{2\le y\le x}
+ \abs{\pi(y;q,a)-\frac{\pi(y)}{\varphi(q)}}
+ \ll_{a,A,\eta}\frac{x}{(\log x)^A}.
+\end{equation}
+The same bound holds with $\psi(y;q,a)-y/\varphi(q)$ in the
+absolute value. In particular one may take $\eta=10^{-8}$.
+\end{thm}
+
+No condition on the factorization of $q$ is imposed.
+The maximum in \eqref{primebound} is over the endpoint alone.
+The implied constant is ineffective, owing to Siegel--Walfisz.
+We use the classical formulations in
+\cite[Corollary 5.29 and Theorem 17.1]{IK}.
+
+\subsection{Previous work}
+Bombieri, Friedlander and Iwaniec \cite{BFI,BFI2,BFI3,BFIc}
+developed the theory of primes in a fixed residue class beyond
+the square root. For the dependence of the error on the length
+of the modulus interval, see \cite[Theorem A]{M}. Two ways of
+obtaining arbitrary logarithmic savings in this range are to
+restrict the prime factors of the moduli, as in Zhang \cite{Zhang}
+and Polymath \cite{Poly}, or to prescribe a divisor of a suitable
+size, as in Maynard \cite{M}.
+
+For unrestricted moduli, Pouly \cite[Theorem 1.1]{B} gave
+\eqref{primebound} for some absolute $\eta>0$. His argument uses
+a bilinear estimate of Pei \cite[Theorem 1.2]{P} for Gowers
+averages. Li \cite{L} obtained $\eta=2^{-2^{319}}$ by making the
+losses explicit. He also observed that fixing a direction in the
+amplification leaves a free coefficient \cite[Lemma 4.3]{L}.
+We retain this coefficient throughout the count. See also
+\cite[Section 2]{B} for Pouly's revised argument.
+In a subsequent paper Pouly \cite[Theorem 1.2]{Shifts} obtained
+$\eta=2^{-2^{52}}$ by a three-shift argument for Pei's bilinear
+estimate. Here we use a different estimate specific to the third
+Gowers norm.
+
+\subsection{The central product}
+Consider a term in a decomposition of the prime indicator in
+which four variables have size close to $x^{1/4}$. Pair them to
+form $m$ and $n$. When $q$ is slightly larger than $\sqrt x$,
+summing in $m$ by counting an interval in one residue class may
+incur an error of the same size as the sum. The useful feature
+is that the coefficient of $m$ is itself a convolution. More
+generally, on the longer side of each central product we have
+$m=uv$ with both factors of size at least $M^{3/10}$, where $M$
+is the scale of $m$.
+
+The proof separates two questions. First, how much additive
+uniformity of a weight on $m$ suffices for cancellation in
+$mn\equiv a\pmod q$? Second, after subtraction of a model built
+from Ramanujan sums, does a convolution have this uniformity?
+The connection between the questions is quantitative. If the
+remainder has $U^3$ norm at most $Y^{-c}$, $Y=\sqrt{x}$, the
+amplification below permits the larger product scale to exceed
+$Y$ by a factor $Y^{c/(32\cdot24)}$. Passing from $Y$ to $x$
+gives the restriction $\eta<c/(32\cdot24\cdot2)$.
+
+\subsection{Outline of the proof}
+Three applications of Cauchy--Schwarz in the amplification
+of Pouly and Li leave four functions of one column $v$ of an
+integral matrix $(v,w)$ with prescribed determinant. The argument
+in \cite[Section 3]{B} and \cite[Section 5]{L} passes to eight
+linear forms and uses the seventh Gowers norm. Instead, for
+primitive $v$, we expand in the periodic coordinate of $w$
+parallel to $v$. At a nonzero frequency, pairing two rational
+changes of basis gives the phase $e_P(C/(xy))$ in independent
+coordinates modulo an auxiliary prime $P$. Its average after
+four differences in each coordinate is $O(P^{-1})$. At frequency
+zero the four original forms remain, and we can use the product
+of two $U^3$ norms. This proves Proposition~\ref{columnprop}
+in Sections~\ref{column}--\ref{boundary}.
+
+Sections~\ref{graph} and~\ref{mixed} treat a mixed cube with a
+convolution at one vertex. A large average selects a frequency
+for each of many shifts. The Fourier bound limits the mass of
+each frequency, whereas a common neighbour argument forces many
+equal frequencies. The long and short spacings in Lemma~\ref{dense}
+are used together to recover the labels at the resolution of
+the frequency lattice. The resulting Proposition~\ref{direct}
+is applied in Section~\ref{model} to the convolution model of
+\cite{B,L}. We give the estimates for the larger range of
+parameters needed here.
+
+Section~\ref{rawsection} establishes the congruence estimate for
+the uniform remainder. Section~\ref{central} treats the model using
+the trilinear estimate of Bettin and Chandee \cite{BC}.
+Section~\ref{primes} completes the reduction to primes using
+Fouvry and Radziwi\l\l\ \cite{FR} and Maynard \cite{M}.
+Appendix~\ref{short} isolates the gain from the determinant
+estimate using Pei's original bound. Appendix~\ref{entropy}
+gives a projection inequality for Pei's cube construction which
+can be used independently of the third-order argument.
+
+\subsection{Notation}
+Write $e(t)=\exp(2\pi i t)$, $e_p(t)=e(t/p)$ and $\|\cdot\|_{\T}$
+for distance to the nearest integer. We take normalized averages and
+Fourier transforms on finite groups, in particular
+$\wh f(\xi)=\E_x f(x)e_p(-x\xi)$ on $\F_p$.
+Write $\C z=\ov z$, $\Delta_h f(x)=f(x+h)\ov{f(x)}$ and
+\[
+ \|f\|_{U^r}^{2^r}=\E_{x,h_1,\ldots,h_r}
+             \Delta_{h_1}\cdots\Delta_{h_r}f(x).
+\]
+A one-bounded function has modulus at most one. The notation
+$m\sim M$ means $M<m\le2M$. A normalized sum on an integer
+interval may use its length in the denominator, changing the bounds
+only by absolute factors. The notation $X^{o(1)}$ in upper bounds
+allows $O_\epsilon(X^\epsilon)$ for every fixed $\epsilon>0$.
+All displayed terminating decimals are exact.
+
+For the Gowers norms \cite{Gow} we use the standard identities
+\[
+ \|f\|_{U^2}^4=\sum_\xi|\wh f(\xi)|^4,\qquad
+ \|f\|_{U^3}^8=\E_h\|\Delta_h f\|_{U^2}^4.
+\]
+The same cube formula with Lebesgue integration defines $U^3$ on
+bounded compactly supported functions on $\R$. We use the
+Gowers--Cauchy--Schwarz inequality, which bounds a mixed cube
+average by the product of the corresponding Gowers norms.
+
+\section{Four forms on one column}\label{column}
+The height of a rational number is the larger of the absolute
+numerator and positive denominator in lowest terms. Real vector norms
+are Euclidean unless marked otherwise. Matrix norms are the associated
+operator norms. Functions defined on the
+integers have value zero at a noninteger argument.
+
+\begin{prop}[A determinant estimate]\label{columnprop}
+Fix $c>0$. Let $2\le H_1\le Y^{8\cdot10^{-6}}$, $1\le |D|\le H_1$,
+$1\le m\le H_1$ with $D,m$ integers, and let $p_0$ be prime.
+Suppose $V_1,W_1,p_0$ all lie in $[Y/H_1,YH_1]$. Let $W(v,w)$
+be a one-bounded function of $(v,w)\bmod m$ times the indicator
+of an intersection of at most $J$ half-spaces in $\R^4$,
+open or closed, with integral normals of sup norm at most $H_1$.
+Assume its support satisfies
+\[
+ V_1\le \|v\|\le 100 V_1,\qquad \|w\|\le W_1.
+\]
+Let $\lambda_i$, $1\le i\le4$, be pairwise nonproportional
+linear forms on $\mathbb Q^2$ with coefficient heights at most $H_1$.
+Let $f_i$ be one-bounded functions supported on the integers in
+$(-p_0/2,p_0/2)$, identified with functions on $\F_{p_0}$. If
+$\|f_1\|_{U^3(\F_{p_0})}\|f_2\|_{U^3(\F_{p_0})}\le Y^{-c}$, then for every $U\ge1$,
+\begin{align}
+ &\abs{\sum_{\substack{v,w\in\Z^2\\\det(v,w)=D}}
+ W(v,w)\prod_{i=1}^4 f_i(\lambda_i(v))}
+ \ll_{c,J} Y^{2-2\cdot10^{-5}}\nonumber\\
+ &\hspace{12mm}+
+ Y^{o(1)}\sum_{d\mid |D|}
+ \frac{d W_1}{V_1}
+ \left(\frac{(V_1/d)^2}{U}
+       +mU (p_0+V_1/d)^2Y^{-c}\right).
+ \label{columnbound}
+\end{align}
+\end{prop}
+
+Write $v=d v_0$ with $v_0$ primitive. Thus $d\mid |D|$.
+For each choice use $D/d$, $W(d v_0,w)$ and $d\lambda_i$ in
+the sum. Relabel the variables and determinant and put
+\[
+ R_v=V_1/d,\qquad H=H_1^2 .
+\]
+Henceforth $v$ is primitive, the normals and coefficient heights
+are at most $H$, and on the support $R_v\le\|v\|\le100R_v$,
+$\|w\|\le W_1$. We have
+\begin{equation}\label{height}
+ H\le Y^{16\cdot10^{-6}},\quad
+ Y/H\le R_v,W_1\le YH,\qquad m\le H_1.
+\end{equation}
+
+Write $\Phi(v)=\prod_i f_i(\lambda_i(v))$. Fix the residue classes
+$v\equiv a$, $w\equiv b\bmod m$. Discard incompatible choices, so
+$\det(a,b)=D\bmod m$ and the entries of $a$ together with $m$ have
+gcd one. For $v$ in this class there is an integral complement $w$
+of determinant $D$ in class $b$. Indeed an integral complement
+exists by primitivity, and modulo $m$ the nullspace of $\det(a,\cdot)$
+is generated freely by $a$, by completion to an invertible matrix.
+All the complements in class $b$ therefore differ by multiples of $mv$.
+Their common coordinate on a circle of length $m$ is
+\begin{equation}\label{theta}
+ \theta_b(v)=\frac{\langle w,v\rangle}{\|v\|^2}\pmod m .
+\end{equation}
+Writing $v^\perp=(-v_2,v_1)$, the complements are precisely
+\[
+ w=t v+Dv^\perp/\|v\|^2,\qquad t\in\theta_b(v)+m\Z .
+\]
+The main point is cancellation in the nonzero Fourier modes of this
+coordinate. We prove that cancellation first.
+
+\section{The change of basis and a local phase}\label{phase}
+Let $P$ be a prime in $[Y^{1/5},2Y^{1/5}]$. In this and the next
+section $P$ always denotes this auxiliary prime. In particular
+$P\nmid mD$. We use the family from \cite[Section 5.2]{L},
+\[
+ \mathcal G=\{g\in{\rm SL}_2(\mathbb Q)\setminus{\rm SL}_2(\Z):
+ Pg\ \text{integral},\ \max(\|g\|,\|g^{-1}\|)\le30\}.
+\]
+It is closed under inversion. The rank-one matrix $Pg\bmod P$ has
+kernel line $L_g$ and image line $L_{g^{-1}}$, by the adjugate formula.
+Write $\Gamma_L=\{v\in\Z^2:v\bmod P\in L\}$ for the lattice of index $P$
+associated to a line $L$ in $\F_P^2$.
+
+\begin{lem}[Counting with the line fixed]\label{line}
+For each $L$ the number $d(L)=\#\{g\in\mathcal G:L_g=L\}$ satisfies
+$P/2\le d(L)\ll P$. For $v\bmod P$ nonzero on $L$, all but $O(1)$
+of these matrices satisfy $gv\not\equiv0\bmod P$. For fixed
+$\Lambda=g^{-1}\Z^2$ there are $O(1)$ choices of $g$.
+\end{lem}
+\begin{proof}
+This is the line version of \cite[Lemma 5.1]{L}. In its count the
+matrices with $L_g=L$ have
+$\Gamma_L\subset\Lambda\subset P^{-1}\Gamma_L$ and
+$[\Lambda:\Gamma_L]=P$. For the second inclusion use
+$P\Lambda\subset\Z^2$ and $g(P\Lambda)=P\Z^2$.
+The intermediate lattices correspond to the $P+1$ lines of
+$P^{-1}\Gamma_L/\Gamma_L$. For a given lattice two such matrices
+differ on the left by an integral matrix of bounded norm.
+For fixed nonzero $v\bmod P$ on $L$ the exclusion $gv\equiv0$
+forces the single intermediate lattice $\Gamma_L+\Z v/P$.
+For the lower bound, consider these $P+1$ lattices independently of
+$g$, excluding $\Z^2$. For each of the others, an oriented basis
+gives the columns of $g^{-1}$ with $Pg^{-1}$, and hence $Pg$,
+integral. Then $g$ is nonintegral, and $\Gamma_L$ is the set of
+integral inputs with integral image, by the index. At most $P/5+1$
+lattices have a nonzero vector $b/P$ of length below $1/10$.
+Indeed $b\in\Gamma_L$ with $0<\|b\|<P/10$ determines the lattice
+by adjoining $b/P$ to $\Gamma_L$. One coordinate of $b$ determines
+the other modulo $P$ and hence uniquely, by the size bound.
+On every remaining lattice take a shortest vector $u$ and complete
+it to an oriented basis $(u,w)$, reducing the projection of $w$
+on $u$ to length at most $\|u\|/2$. By Minkowski,
+$1/10\le\|u\|\le2$. Thus
+$\|w\|^2\le\|u\|^{-2}+\|u\|^2/4\le101$. The basis matrix and
+its inverse have operator norm below $30$. This gives at least
+$P/2$ matrices for large $P$, as required.
+
+\end{proof}
+
+Let $\ell_i$ be primitive integral coefficient rows proportional to
+$\lambda_i$. We have $\|\ell_i\|\ll H^2$. A line is good if none of
+these four rows vanish on it. At most four lines fail this test.
+
+\subsubsection*{Coordinates on the common input lattice}
+For $g$ with $L_g=L$ choose once for $L$ an integral basis $(e,f)$
+of determinant one with $e\bmod P$ spanning $L$. We may take
+$e=(1,a_0)$, $f=(0,1)$ or $e=(0,1)$, $f=(-1,0)$.
+Write an element of $\Gamma_L$ as
+$v=t e+P u f$. The vectors $g e$ and $B_g=Pg f$ are integral,
+and $B_g\bmod P$ spans $L_{g^{-1}}$. Since $\det(g e,B_g)=P$,
+there is an $r_g\in\F_P$ such that
+\begin{equation}\label{coord}
+ g e\equiv r_g B_g,\quad gv\equiv X_g B_g\pmod P,
+ \qquad X_g=u+r_g t\in\F_P .
+\end{equation}
+The linear coordinate $X_g$ lives on $\Gamma_L/P\Gamma_L$.
+Its kernel there is $P g^{-1}\Z^2/P\Gamma_L$.
+Thus $g,g'$ over $L$ with distinct lattices have $r_g\ne r_{g'}$
+and independent coordinates $(X_g,X_{g'})$.
+
+Suppose $v$ is primitive, $tX_g\ne0\bmod P$. Then $gv$ is
+integral and primitive, since its content divides $P$ by applying
+$Pg^{-1}$ and $gv\not\equiv0\bmod P$. For any complement
+$w$ of determinant $D$, write $w=A e+B f$. We have $tB\equiv D$,
+so the integer $z_g\in[0,P)$ for which
+$gw+(z_g/P)gv$ is integral satisfies
+\begin{equation}\label{cocycle}
+ z_g=-D/(tX_g)\quad\text{in }\F_P .
+\end{equation}
+Indeed $Pg w\equiv B B_g$. In particular, for two such changes
+\begin{equation}\label{phaseidentity}
+ z_g-z_{g'}=\frac{D(r_g-r_{g'})}{X_g X_{g'}}\quad\text{in }\F_P.
+\end{equation}
+This identity supplies the cancellation that is lost if one freezes
+all the small residue classes before taking the second moment.
+
+\subsubsection*{Residues of the complement}
+Fix an input class $v\equiv a_0'\bmod m$ and a compatible complement
+class $b_0'$ with $\det(a_0',b_0')=D\bmod m$. For $g$ such that
+$g a_0'=a\bmod m$, let $j_g\pmod m$ be determined by
+\[
+ g b_0'+(j_g/P)a=b\pmod m .
+\]
+Here reduction of $g$ and division by $P$ modulo $m$ are defined since
+$P\nmid m$. There is a unique such $j_g$, since $a$ is unimodular
+modulo $m$. Take $n_g\bmod mP$ with
+$n_g\equiv z_g\bmod P$, $n_g\equiv j_g\bmod m$.
+If $w$ is in class $b_0'$, then $gw+(n_g/P)gv$ is a complement
+in class $b$. The component of $w$ perpendicular to $v$ has length
+$|D|/\|v\|$. For $\|v\|\gg Y/H$ the bounded norms of $g,g^{-1}$
+therefore give
+\[
+ \theta_b(gv)=\theta_{b_0'}(v)+n_g/P+O(H^3/Y^2)\pmod m .
+\]
+Consequently, for integer $h$,
+\begin{equation}\label{chinese}
+ e(h\theta_b(gv)/m)=e(h\theta_{b_0'}(v)/m)
+  e_m(h\ov P j_g)\, e_P(h\ov m z_g)+O(|h|H^3/Y^2),
+\end{equation}
+where $e_q(t)=e(t/q)$, bars in modular products denote inverses, and
+the factor at $m=1$ is one. The first factor is common to the matrices
+and the second is constant on the fixed input class.
+
+\section{Cancellation at the nonzero modes}\label{osc}
+\begin{lem}[Local calculation]\label{local}
+For $C\in\F_P^\times$ set $K_C(x,y)=e_P(C/(xy))$ for $xy\ne0$,
+and zero otherwise. Then
+\[
+ \left|\E_{x,y,\mathbf u,\mathbf v}
+ \prod_{I,J\subseteq\{1,2,3,4\}}
+ \C^{|I|+|J|} K_C\bigg(x+\sum_{i\in I}u_i,
+                        y+\sum_{j\in J}v_j\bigg)\right|\ll P^{-1},
+\]
+where $x,y\in\F_P$ and $\mathbf u,\mathbf v\in\F_P^4$.
+\end{lem}
+\begin{proof}
+Take the base $(x,y)$ and the eight scalar steps independently
+uniform on $\F_P$. Only $xy\ne0$ contributes.
+Divide the first four steps by $x$, obtaining $\mathbf a$, and the
+second four by $y$, obtaining $\mathbf b$. For fixed $\mathbf a,\mathbf b$
+with no zero denominators, the alternating product is
+\[
+ e_P\left(\frac{C}{xy} B(\mathbf a) B(\mathbf b)\right),
+ \qquad B(\mathbf a)=\sum_{S\subseteq[4]}
+             \frac{(-1)^{|S|}}{1+\sum_{i\in S}a_i}.
+\]
+The numerator after clearing all denominators is a nonzero polynomial
+of degree at most 15. For example at $\mathbf a=(1,1,1,1)$ the sum
+is $1/5$ for $P>5$. The proportion giving a zero is $O(1/P)$ by the
+polynomial root bound. For the other choices the mean over nonzero
+$x,y$ is $-1/(P-1)$, proving the estimate.
+\end{proof}
+
+\begin{lem}[Two changes with common input]\label{twochanges}
+Fix $g,g'$ with common $L_g=L_{g'}=L$, distinct lattices and good
+output lines. Let $\Omega$ be the intersection of a bounded number of
+half-planes, contained in $[-10000YH,10000YH]^2$. For $C\ne0$ in $\F_P$,
+\begin{equation}\label{twobound}
+ \abs{\sum_{\substack{v\in\Gamma_L\cap\Omega\\v\equiv a'_0\bmod m}}
+ K_C(X_g,X_{g'})\Phi(gv)\ov{\Phi(g'v)}}
+ \ll \frac{Y^2H^2}{P}P^{-1/256}.
+\end{equation}
+\end{lem}
+\begin{proof}
+For a row $\ell_i$ let $q_i$ be its primitive perpendicular vector.
+For the $i$-th factor of the $g$-block choose the integral step direction
+$d_i=mP g^{-1}q_i$. It belongs to $m\Gamma_L$ and is in the kernel
+of $\lambda_i g$. It has $X_g(d_i)=0$ and $X_{g'}(d_i)\ne0$.
+Indeed, $q_i\bmod P$ does not lie on $L_{g^{-1}}$ by goodness, so
+$g^{-1}q_i$ is not integral. Thus $d_i\notin P\Gamma_L$,
+using $(m,P)=1$, and the independence in \eqref{coord} proves the claim.
+The four directions for the other block have the opposite property.
+All eight directions have norm $O(P H^3)$.
+
+Here are details of the passage to full finite-field averages.
+On $\Gamma_L$ use the measure $(P/R^2)\sum_v$, with $R=YH$.
+Its mass in any fixed dilate of $[-R,R]^2$ is $O(1)$, by counting
+cosets of $P\Z^2$. Use the origin function
+\[
+ F(v)=\ind_{\Omega}(v)\ind_{v\equiv a'_0\bmod m} K_C(X_g,X_{g'}).
+\]
+To justify the iteration, write $\mu$ for this measure.
+If $A$ is one-bounded and invariant in direction $d$, and $B$
+is supported on a fixed dilate of the box, then
+\begin{align*}
+ \left|\int A(v)B(v)\,\dd\mu(v)\right|^2
+ &=\left|\int A(v)\E_{0\le j<P}B(v+jd)\,\dd\mu(v)\right|^2\\
+ &\ll \E_{j,j'}\int B(v)\overline{B(v+(j'-j)d)}\,\dd\mu(v).
+\end{align*}
+Indeed the support of the inner average has bounded mass, since
+$P\|d_i\|\ll P^2H^3=o(R)$, and the second line follows by
+Cauchy--Schwarz and translation invariance. At step $i$ take $A$
+to be the product of all remaining translates and conjugates of
+the factor killed by $d_i$. This product is still invariant in
+that direction. Apply Cauchy--Schwarz also in the earlier shifts,
+which have probability measure. After eight steps the $2^8$-th
+power of the normalized sum is bounded by a constant times
+\begin{equation}\label{localbox}
+ \frac P{R^2}\sum_{v\in\Gamma_L}
+ \E_{\mathbf s}\prod_{\omega\in\{0,1\}^8}
+ \C^{|\omega|} F\left(v+\sum_i\omega_i s_i d_i\right),
+\end{equation}
+where $s_i$ are independent differences of two uniforms on $[0,P-1]$.
+The congruence indicator is unchanged at every vertex.
+Replace all the region indicators by the base indicator.
+Any error is within $O(P^2H^3)$ of one of the bounding lines.
+Even counting all integer points, the normalized error is
+$O(P^3H^3/R)=O(P^{-1})$ by \eqref{height} and the size of $P$.
+
+Inside $\Omega$ the coordinates $(X_g,X_{g'})$ can now be averaged
+uniformly with an $O(P^{-1})$ normalized error. In fact tile the
+plane by half-open squares of side $mP^2$ aligned with the axes.
+Every full square has equal numbers in each class of
+$\Gamma_L/P\Gamma_L$ after imposing $v\equiv a_0'\bmod m$.
+This follows from $P^2\Z^2\subset P\Gamma_L$ and the Chinese
+remainder theorem. The incomplete squares lie in boundary strips
+of width $O(mP^2)$, and the same error estimate applies.
+The steps $s_i\bmod P$ are independent and uniform. Their images
+along the eight directions are full steps in precisely the two
+groups of four coordinates in Lemma~\ref{local}. That lemma bounds
+\eqref{localbox} by $O(P^{-1})$. Taking the $256$-th root and
+undoing the normalization gives \eqref{twobound}.
+\end{proof}
+
+\begin{prop}[Nonzero Fourier modes]\label{nonzero}
+Let $\mathcal Q\subset[-110YH,110YH]^2$ be an intersection of a bounded number of half-planes on which
+$\|v\|\ge Y/(4H)$. Under \eqref{height} and the hypotheses for
+primitive columns, whenever $1\le |h|\le Y^{1/100}$ we have
+\begin{equation}\label{nonzerobound}
+ \abs{\sum_{\substack{v\in\mathcal Q\cap\Z^2\ \mathrm{primitive}\\
+                         v\equiv a\bmod m}}
+        \Phi(v)e(h\theta_b(v)/m)}
+ \ll Y^2 H^5 P^{-1/512}.
+\end{equation}
+No Gowers uniformity is needed here.
+\end{prop}
+\begin{proof}
+The targets on a bad line modulo $P$ contribute $O(Y^2H^2/P)$ by
+elementary lattice counting. For each remaining target $v'$ average
+the preimages $v=g^{-1}v'$ over $g$ with $L_{g^{-1}}$ equal to
+the target line and $v\not\equiv0\bmod P$. These $v$ are integral
+and primitive by the argument after \eqref{coord}. Use weight
+$1/d(L_{g^{-1}})$ per matrix. By Lemma~\ref{line} the error per
+target is $O(P^{-1})$, as the number of preimages with their matrix
+labels is $d(L_{g^{-1}})+O(1)$. This replacement is important because
+the resulting weight only depends on $g$.
+
+Split the inputs $v$ according to their class $a'_0\bmod m$ and for
+each such class choose a compatible $b'_0$. Apply \eqref{chinese} to
+each term, at total error $O(Y^2H^2 |h|H^3/Y^2)$ since
+$\|v\|\gg Y/H$. For one input class the sum remaining has the form
+\[
+ \sum_{\substack{v\ \mathrm{primitive}\\ v\equiv a'_0\bmod m}}
+ e(h\theta_{b'_0}(v)/m)\,\Sigma(v),
+\quad
+ \Sigma(v)=\sum_g c_g\,\ind_{\mathcal Q}(gv)
+                 \Phi(gv)e_P(h\ov m z_g).
+\]
+The constants $c_g$ have modulus $\ll 1/P$, and we use only good
+output lines and $g a'_0=a\bmod m$. For each $v$ the inner sum
+also requires $v\bmod P$ nonzero on $L_g$ and $X_g\ne0$.
+These requirements define the sum and \eqref{cocycle} for
+nonprimitive inputs as well. By Cauchy--Schwarz, dropping primitivity
+in the nonnegative second moment, the square of the displayed sum
+is at most
+\[
+ O(Y^2H^2)\sum_{v\equiv a'_0\bmod m}|\Sigma(v)|^2 .
+\]
+All nonzero terms have $\|v\|\le 10000YH$. In this second moment pairs
+with equal lattices cost $O(Y^2H^2/P)$ by the per-input counts of
+Lemma~\ref{line}. For the others we sum over $O(P^3)$ ordered pairs
+since there are $P+1$ input lines and $O(P)$ matrices per line.
+By \eqref{phaseidentity} the phase is $K_C$ for
+$C=h\ov m D(r_g-r_{g'})\ne0\bmod P$. The excluded line $t=0$
+inside $\Gamma_L/P\Gamma_L$ can be put back at cost $O(Y^2H^2/P^2)$
+per pair before its weight, as it is simply $v\in P\Z^2$.
+The zero values of $X_g X_{g'}$ are already excluded by $K_C$.
+Apply Lemma~\ref{twochanges} with $\Omega=g^{-1}\mathcal Q\cap
+(g')^{-1}\mathcal Q$. Including the weights, the off-diagonal
+contribution is
+\[
+ \ll P^3 P^{-2}(Y^2H^2/P)P^{-1/256}
+   =Y^2H^2P^{-1/256}.
+\]
+Taking square roots and summing at most $m^2$ input classes gives
+\eqref{nonzerobound}, with room for the errors.
+\end{proof}
+
+\section{The zero mode and the boundary of the region}\label{boundary}
+Let $\mathcal Z$ be the given intersection of half-spaces after
+removing the content. Impose the sup-norm bounds $\|v\|_\infty\le100 R_v$,
+$\|w\|_\infty\le W_1$, and split into a bounded number of disjoint
+pieces with $\|v\|_\infty\ge R_v/2$. For the last cut, take the
+first coordinate of absolute value at least $R_v/2$ and fix its
+sign. These restrictions do not change any contributing pair.
+Work on one such convex piece, again called $\mathcal Z$.
+Write $w_0(a,b)$ for the one-bounded weight on residue classes.
+\subsubsection*{Periodizing at the actual first column}
+For each primitive $v$ define the function on $\R/m\Z$
+\[
+ S_v(t)=\sum_{j\in\Z}\ind_{\mathcal Z}(v,(t+jm)v).
+\]
+A contributing lift of $t$ has modulus $O(W_1/R_v)=O(H_1^3)$. With
+$\alpha=95\cdot10^{-6}$, $K=\lceil Y^{2\alpha}\rceil$ use the normalized
+Fej\'er kernel $\mathcal F_K(u)=K^{-1}|\sum_{j=0}^{K-1} e(ju/m)|^2$.
+For each compatible class $b$ replace the count of allowed
+complements in that class by $(S_v*\mathcal F_K)(\theta_b(v))$.
+
+We give an absolute error bound including the sum over residue classes.
+For any fixed $v$, as $b$ varies the allowed progressions in the
+coefficient of $v$ are disjoint and together form a single progression
+of step one. This remains true after a common translation by $-u$.
+Thus the sum of the actual counts and of the shifted counts over $b$
+is $O(H_1^3)$, uniformly in $u$. For centred $|u|>Y^{-\alpha}$ the
+normalized mass of the kernel is $O(mY^\alpha/K)$ by a geometric sum.
+The contribution of this range to the error is
+$O(Y^2 H_1^9Y^{-\alpha})$.
+
+For $|u|\le Y^{-\alpha}$ compare the actual complement
+$w=t v+Dv^\perp/\|v\|^2$ with $(t-u)v$ for each lift $t$ separately.
+If either test is nonzero, both columns are $O(YH)$ in norm
+and the two second columns differ by $O(HY^{1-\alpha})$.
+A change forces an actual integral pair of determinant $D$
+within $O(H^2Y^{1-\alpha})$ in the value of some defining linear
+form of its threshold. Ignore zero normals. This counts an actual
+pair even when only the substituted test was nonzero.
+
+For completeness, the number of such pairs at a single value of
+a nonzero integral normal of height at most $H$ is
+$O(H^2Y^{1+o(1)})$, as in \cite[Section 5.6]{L}. After permutations
+write $x_1x_4-x_2x_3=\pm D$ and
+$b_1x_1+b_2x_2+b_3x_3+b_4x_4=l$ with $b_1\ne0$. Then
+\[
+ (b_1x_2+b_3x_4)(b_1x_3+b_2x_4)
+   =b_1l x_4-(b_1 b_4-b_2 b_3)x_4^2\mp b_1^2 D .
+\]
+For fixed $x_4$ a nonzero product gives $Y^{o(1)}$ possibilities by
+the divisor bound. For zero product $x_4\mid b_1^2D$, leaving
+$Y^{o(1)}$ choices and $O(H^2Y)$ values of the free factor.
+The total near-boundary error is therefore
+$O_J(H^4Y^{2-\alpha+o(1)})$.
+
+\subsubsection*{Unfolding the Fourier coefficients}
+The replacement has the exact expansion
+\[
+ \sum_{|h|<K}(1-|h|/K)e(h\theta_b(v)/m)
+ \frac1m\int_{\R}\ind_{\mathcal Z}(v,tv)e(-ht/m)\,\dd t.
+\]
+For each $t$, the slice $\Omega_t=\{v:(v,tv)\in\mathcal Z\}$ is
+an intersection of a bounded number of half-planes and satisfies
+the support restrictions in Proposition~\ref{nonzero}.
+Use that proposition inside the integral, summing trivially over
+at most $m^4$ pairs of residue classes, to bound the nonzero modes by
+\[
+ \ll_J K m^3 H_1^3\,Y^2H^5P^{-1/512}
+ \ll Y^2 H_1^{16} Y^{2\alpha-1/2560}.
+\]
+
+\subsubsection*{The zero mode}
+For this mode the coefficient of $\ind_{\Omega_t}$ is the periodic weight
+\[
+ W_0(v)=\frac{\ind_{\gcd(v_1,v_2,m)=1}}{m}
+     \sum_{\substack{b\bmod m\\\det(v,b)=D\bmod m}}
+                     w_0(v\bmod m,b).
+\]
+It is one-bounded since there are $m$ compatible classes. Its
+Fourier $\ell^1$ norm on $(\Z/m\Z)^2$ is at most $m$ by Parseval.
+For each slice use M\"obius inversion for primitivity and truncate
+at $U$. Terms with common divisor $d>U$ cost
+$O(R_v^2/U)$ by counting multiples in the box, using $v\ne0$.
+For $d\le U$ keep both divisibilities as congruences.
+Impose also the integrality of each $\lambda_i(v)$ and
+$|\lambda_i(v)|<p_0/2$. All denominators are units modulo $p_0$,
+and the four forms remain pairwise independent there since the nonzero
+determinant numerators have size at most $2H^4$.
+
+The real inequalities defining a slice may be replaced on the integer
+box by inequalities with integral coefficients and thresholds of size
+$Y^{O(1)}$, uniformly in $t$. Here is a justification. For a
+nonconstant classification of finitely many integer points by a
+half-plane, translate the bounding line slightly to make the separation
+strict. Choose real coefficients $(a,b,d)$ of $av_1+bv_2+d$ with
+the prescribed signs and absolute values at least one at these points.
+The set of such triples is a polyhedron with no lines, since the
+full integer box affinely spans the plane. It has a vertex given by
+three independent active constraints. Cramer's rule and clearing
+denominators give the assertion. Constant classifications are immediate.
+
+Partition the box into $O((1+R_v/p_0)^2)$ rectangles with at most
+$p_0$ integer points on each side. Each congruence costs one in
+Fourier $\ell^1$. Each linear inequality is an interval test on an
+integral form of size $Y^{O(1)}$. Expand on a cyclic group of more
+than twice that size at cost $O(\log Y)$. A real additive character
+cut to one side interval, viewed on $\F_{p_0}$ by reduction of the
+integer points, has Fourier $\ell^1$ norm $O(\log p_0)$ by the
+geometric sum. Thus the remaining complete sums have four functions
+of linear forms and an additive character. Resolve the character
+along the third and fourth forms. For the resulting averages we have
+\begin{equation}\label{twoU}
+ \left|\E_v\prod_{i=1}^4 f_i(\lambda_i(v))\right|
+ \le \|f_1\|_{U^3}\|f_2\|_{U^3}.
+\end{equation}
+In fact, take a nonzero vector $w$ in the fourth kernel and average
+the product over translations $v\mapsto v+s w$. Cauchy--Schwarz
+in $v$ removes the fourth function. Expanding the square and
+translating back bounds the square of the average by
+\[
+ \E_h\left|\E_v\prod_{i=1}^3
+        \Delta_{h\lambda_i(w)}f_i(\lambda_i(v))\right|.
+\]
+The inner expression is a Fourier sum over three frequencies on
+one line, each coordinate of that line a nonzero multiple of the
+parameter. H\"older with exponents $4,4,2$ bounds it by the two
+$U^2$ norms of the first two differences, using the $L^2$ bound
+one for the third. Apply H\"older in $h$ and use
+$\E_h\|\Delta_h f_i\|_{U^2}^4=\|f_i\|_{U^3}^8$.
+This proves \eqref{twoU}. Thus each complete sum is bounded by
+$p_0^2Y^{-c}$. 
+Summing the rectangles costs
+$O((p_0+R_v)^2)$ in place of $p_0^2$.
+The length of the $t$ integral is $O(W_1/R_v)$. Hence the zero
+mode is at most
+\[
+ Y^{o(1)}\,\frac{W_1}{R_v}
+     \left(\frac{R_v^2}{U}+mU(p_0+R_v)^2Y^{-c}\right).
+\]
+By \eqref{height}, $P\ge Y^{1/5}$ and $H_1\le Y^{8\cdot10^{-6}}$,
+both boundary errors and the nonzero modes are
+$O(Y^{2-2\cdot10^{-5}})$ even after summing over contents.
+This proves Proposition~\ref{columnprop}. \hfill$\square$
+
+\section{A dense graph with a moving frequency constraint}\label{graph}
+The following argument exploits the fact that only one Fourier
+frequency has to be chosen for each additive shift in a mixed
+third-order cube. All constants in this section can depend on the
+fixed bound $C_0$ in Lemma~\ref{dense}.
+
+\begin{lem}[Linear recurrence]\label{linearrec}
+Let $\mathcal S$ be a set of at least $dM$ integers in an interval of
+length at most $C M$, with fixed $C\ge1$, $0<d\le1$ and $dM\to\infty$.
+If $\|\alpha s+\beta\|_{\T}\le E$ on $\mathcal S$ and $E=o(d)$,
+there is a reduced fraction $a/q$, $1\le q\ll_C d^{-1}$, with
+\[
+                 |\alpha-a/q|\ll_C E/(qdM).
+\]
+Moreover $\mathcal S$ lies in one residue class modulo $q$.
+\end{lem}
+\begin{proof}
+By Dirichlet approximation choose $q\le\lceil 16CM\rceil$
+with $|\alpha-a/q|\le1/(16CMq)$. The residues $as/q$ on the
+circle are in an arc of length at most $2E+1/(8q)$, so at most
+$O(1+qE)$ classes occur. Each contains $O_C(M/q)$ integers
+in the interval. Thus $d\ll_C 1/q+E$ and $q\ll_C 1/d$.
+It follows that $qE=o(1)$, so only one class occurs.
+On this class the variation of $(\alpha-a/q)s$ is at most $1/(16q)$,
+and the original constraint then bounds the variation by $2E$.
+The two extreme points have distance $\gg qdM$, as desired.
+\end{proof}
+
+\begin{lem}[Quadratic coefficient]\label{quadrec}
+Under the same size assumptions, if
+$\|\alpha s^2+\beta s+\gamma_0\|_{\T}\le E$ for $s\in\mathcal S$,
+$E=o(d^7)$ and $d^2M\to\infty$, then there is a fraction $a/Q$
+with $1\le Q\ll d^{-3}$ and
+\[
+ |\alpha-a/Q|\ll E/(d^3 M^2).
+\]
+\end{lem}
+\begin{proof}
+There exist two positive differences $h,H'$ with
+$h\ll d^{-1}$, $H'\gg dM$, each occurring at least
+$\gg d^2 M$ times in $\mathcal S$. For the first take consecutive
+gaps, at least half of which are $O(1/d)$, and pigeonhole.
+For the second take pairs in the first and last quarters of the
+ordered set and pigeonhole over $O(M)$ differences.
+For either $j=h,H'$ the difference polynomial has linear coefficient
+$2j\alpha$. Lemma~\ref{linearrec} gives
+\[
+ |2j\alpha-b_j/q_j|\ll E/(d^2 M),\qquad q_j\ll d^{-2}.
+\]
+The approximation from $h$ has the form $a/Q=b_h/(2h q_h)$
+with $Q\ll d^{-3}$. The distance from $2H'a/Q$ to $b_{H'}/q_{H'}$
+is $O(E/d^2)$. Distinct such fractions have separation
+$\gg d^5$. Since $E=o(d^7)$, they agree. The long difference
+therefore proves the claimed accuracy.
+\end{proof}
+
+\begin{lem}[Labels on a quadratic sublevel set]\label{labelcount}
+Let $\mathcal S\subset[1,4M]\cap\Z$ contain at least $dM$ points,
+$0<d\le1$, $d^3M\to\infty$, and suppose
+\[
+        \|\alpha s^2+\beta s+\gamma_0\|_{\T}\le E=o(d^7)
+                          \qquad(s\in\mathcal S).
+\]
+Let $t$ be a positive integer and suppose the labels $g(s)$ lie in
+$p^{-1}\Z/\Z$ and satisfy
+$\|t g(s)-\alpha s-\beta_1\|_{\T}\le E/M$.
+Then the number of distinct labels is
+\begin{equation}\label{labelbound}
+           \ll M^{o(1)} d^{-1}(t+p E/M).
+\end{equation}
+\end{lem}
+\begin{proof}
+By Lemma~\ref{quadrec}, write $\alpha=a/Q+\alpha_1$ with
+$(a,Q)=1$, $Q\ll d^{-3}$ and $|\alpha_1|M^2\ll E/d^3$.
+Multiplying the quadratic constraint by $Q$ gives
+$\|Q\beta s+Q\gamma_0\|_{\T}\ll E/d^6=o(d)$.
+By Lemma~\ref{linearrec}, $\beta=b/(qQ)+\beta_2$ where
+$(b,q)=1$, $q\ll1/d$, $|\beta_2|M\ll E/d^4$ and the set
+is in one class modulo $q$. Indeed the error before applying the lemma is at most
+$Q(E+16M^2|\alpha_1|)\ll QE/d^3$, so that
+$Q|\beta_2|M\ll QE/(q d^4)$.
+
+For $s,s'$ in the set, the difference of the rational parts
+$a s^2/Q+b s/(qQ)$ belongs to $Q^{-1}\Z$. Its distance to
+an integer is $O(E/d^4)=o(1/Q)$, so the rational part is
+constant modulo one. Also $\alpha_1 s^2+\beta_2s+\gamma_0$
+has variation $o(1)$ and belongs to a single interval of length
+$2E$ on $\mathcal S$.
+
+Fix $s_0\in\mathcal S$. Writing $s=s_0+qn$, we get
+\[
+       a q^2 n^2+(2a q s_0+b)n\equiv0\pmod Q.
+\]
+For a prime $r$ dividing $q$ the second factor after extracting
+$n$ is a unit at $r$. At every other prime dividing $Q$ the
+quadratic coefficient is a unit. A monic quadratic modulo $r^k$
+has at most two root classes modulo $r^{\lceil k/2\rceil}$.
+Indeed, interpolating at three roots in distinct classes forces
+the leading coefficient to be divisible by $r$, since the two
+denominator factors have total valuation below $k$.
+Thus the number $D$ of classes of $s$ modulo $qQ$ on
+$\mathcal S$ is at most $2^{\omega(Q)}\sqrt Q$, where $\omega$
+counts distinct prime factors.
+
+The preimage of the real interval of length $2E$ under the
+residual quadratic, intersected with $[1,4M]$, consists of at
+most two intervals. Write $J$ for the length of the larger one.
+As $D=o(dM)$, counting points in the $D$ classes gives
+\[
+      dM\ll D(J/(qQ)+1),\qquad J\gg dM qQ/D .
+\]
+Here $D=o(dM)$ follows from $D\le2^{\omega(Q)}\sqrt Q$ and
+$Q\ll d^{-3}$, using $2^{\omega(Q)}\ll Q^{1/6}$.
+In particular $D^2\le M^{o(1)}Q$ and $D\ll M^{o(1)}/d$,
+the latter by $J\le4M$. Taking a second difference across the
+larger real interval gives $|\alpha_1|\ll E/J^2$. Thus on
+each interval and in each class, $t g(s)$ lies in an arc of
+length $O(E/J)$, since $as/Q$ is fixed modulo one.
+Lifting by $t$ gives $O(t+pE/J)$ grid points per class and
+interval. The conclusion follows from
+$D/J\ll D^2/(dM qQ)\ll M^{o(1)}/(dM)$.
+\end{proof}
+
+\begin{lem}[Repeated labels]\label{dense}
+Let $X=MN$, $X^{0.3}\le M\le N$, and let $4000X<p<8000X$ be prime.
+Consider a bipartite graph on two sets of integers in $[1,4M]$
+with at least $\rho M^2$ edges, where
+$X^{-0.001}\le \rho\le1$ and $\rho=o(1)$.
+Give its left and right vertices labels $f(r),g(s)$ in
+$p^{-1}\Z/\Z$. Suppose there is a common $b\in\T$ such that
+\begin{equation}\label{edge}
+ \|(s-r)(g(s)-f(r))-b\|_{\T}\le C_0/N
+                 \qquad\text{on all edges}.
+\end{equation}
+Then at least $\rho^{15} M^2 X^{-o(1)}$ ordered pairs of distinct right
+vertices have equal labels.
+\end{lem}
+\begin{proof}
+\emph{Three left vertices.}
+Partition the left interval into blocks of lengths comparable to
+$W=\rho^4 M$. Some block has $\gg\rho WM$ edges by averaging.
+After discarding right vertices of degree less than $c_0\rho W$
+in this block, for a sufficiently small constant $c_0>0$, the
+remaining degrees $d_s$ still sum to $\gg\rho WM$.
+For each surviving vertex at least $d_s/2$ consecutive positive gaps
+in its neighbours are $O(1/\rho)$. For each such pair $r_0,r_1$,
+at least a constant times $d_s$ further neighbours $r_2$ have
+$|r_2-r_0|\gg\rho W$ by counting integers in a short interval.
+We get $\gg\sum_s d_s^2\gg\rho^2 W^2 M$ incidences of triples
+with right vertices. At most $O(W^2/\rho)$ triples are possible.
+Thus there is a fixed triple with
+\[
+ 1\le t=r_1-r_0\ll\rho^{-1},\qquad
+ \rho^5M\ll |l|=|r_2-r_0|\ll\rho^4 M
+\]
+and a common neighbourhood $\mathcal S$ of size $\gg\rho^3 M$.
+
+\emph{An affine formula at precision $1/(MN)$.}
+Subtract the edge at $r_0$ from each of the other two edges.
+For real affine functions $P_1,P_2$ this yields
+\[
+  t g(s)=P_1(s)+e_1(s),\qquad
+  l g(s)=P_2(s)+e_2(s) \pmod1,
+       \qquad |e_i(s)|\ll 1/N .
+\]
+For instance $P_1(s)=(s-r_0)f(r_0)-(s-r_1)f(r_1)$ with fixed
+real lifts. The affine polynomial $lP_1-tP_2$ thus lies within
+$O(|l|/N)$ of an integer on $\mathcal S$. Apply
+Lemma~\ref{linearrec} with $d\asymp\rho^3$. Its error condition
+holds since $|l|/N\ll\rho^4=o(\rho^3)$. Replacing its slope by
+the rational given there changes its variation on $\mathcal S$
+by $O(|l|/(\rho^3 N))=o(1)$, and the rational slope times $s$
+is constant modulo one on this set. Consequently the centred
+representative of $lP_1(s)-tP_2(s)$ on $\mathcal S$ is a single
+real affine function $P_3(s)$. Indeed it equals $te_2(s)-le_1(s)$,
+which is $o(1)$, and after the residue is fixed the remaining
+variation is $o(1)$, so the integer ambiguity cannot change.
+
+Substitution for $e_1(s)$ now gives
+\begin{equation}\label{affinefine}
+  t g(s)=\alpha s+\beta+O(t/(|l|N))\pmod1,\qquad
+                    \alpha s+\beta=P_1(s)-P_3(s)/l .
+\end{equation}
+The gain in precision comes from the long gap $l$.
+
+\emph{Counting the possible labels.}
+Multiply \eqref{edge} at $r_0$ by $t$ and use \eqref{affinefine}.
+The polynomial $(s-r_0)(\alpha s+\beta-t f(r_0))-tb$
+is within $E=C_2tM/(|l|N)$ of an integer on $\mathcal S$,
+where $C_2$ is a sufficiently large fixed constant. The error
+in \eqref{affinefine} is at most $E/M$. Here $E\ll\rho^{-6}/N$,
+so $E=o(d^7)$ and $d^3M\to\infty$ for $d\asymp\rho^3$.
+Apply Lemma~\ref{labelcount}. Since $p\asymp MN$, the number
+of labels is at most
+\[
+       X^{o(1)}\rho^{-3} (t+p E/M)
+       \ll X^{o(1)}\rho^{-9}.
+\]
+Cauchy--Schwarz gives at least $\rho^{15} M^2 X^{-o(1)}$
+equal-label pairs. The diagonal is negligible since
+$\rho^{15}M\ge X^{0.285}$.
+\end{proof}
+
+\section{A direct bound for the mixed cube}\label{mixed}
+For functions $C,F$ on $\F_p$ define
+\[
+ \mathcal U(C;F)=
+ \E_{x,h_1,h_2,h_3} C(x)
+ \prod_{0\ne\omega\in\{0,1\}^3}\C^{|\omega|}F(x+\omega\cdot h).
+\]
+Thus $\mathcal U(F;F)=\|F\|_{U^3}^8$.
+
+\begin{prop}[Mixed cube]\label{direct}
+Let $X=MN$, $X^{0.3}\le M\le N$, and let $p$ be a prime in
+$(4000X,8000X)$. Let $a_m,b_n,F$ be one-bounded and put
+\[
+ C(x)=\sum_{\substack{m\sim M,\ n\sim N\\mn=x\bmod p}}a_m b_n .
+\]
+Put $\sigma=0.000136$ and $u=0.00242$.
+If $\|F\|_{U^2}\le X^{-u}$, then
+$|\mathcal U(C;F)|\ll X^{-\sigma}+X^{-\sigma/2}\|F\|_{U^3}^4$.
+\end{prop}
+\begin{proof}
+For $h\in\F_p$ set
+\[
+ A_h(x)=C(x)\ov{F(x+h)},\qquad B_h(x)=F(x)\ov{F(x+h)}.
+\]
+Fixing the last cube direction and using Fourier inversion in the other
+two gives exactly
+\begin{equation}\label{cubicFourier}
+ \mathcal U(C;F)=
+ \E_h\sum_\xi \wh A_h(\xi)\ov{\wh B_h(\xi)}|\wh B_h(\xi)|^2.
+\end{equation}
+Since $p>4X$ the divisor bound gives $\|C\|_\infty\le X^{o(1)}$.
+Discard terms with $|\wh B_h(\xi)|<\Delta$, where
+$\Delta=X^{-\sigma}/(2\max(1,\|C\|_\infty))$.
+Their total is at most $X^{-\sigma}/2$ by Parseval and
+Cauchy--Schwarz. For each $h$ with a retained term choose a frequency $\xi(h)$
+maximizing $|\wh A_h(\xi)|$ among the retained frequencies.
+Let $\mathcal H$ be the set of these rows and extend $\xi(h)$
+arbitrarily outside it. Set
+\[
+       \mathcal E=\E_h\ind_{\mathcal H}(h)|\wh A_h(\xi(h))|^2.
+\]
+By Cauchy--Schwarz on each row,
+$(\sum_\xi|\wh B_h(\xi)|^3)^2\le\sum_\xi|\wh B_h(\xi)|^4$.
+Averaging this last quantity gives $\|F\|_{U^3}^8$. Hence
+\[
+ |\mathcal U(C;F)|\le X^{-\sigma}/2
+                         +\mathcal E^{1/2}\|F\|_{U^3}^4 .
+\]
+We show that $\mathcal E<X^{-\sigma}$ for large $X$.
+Suppose to the contrary that $\mathcal E\ge X^{-\sigma}$
+for arbitrarily large $X$.
+
+For each fixed $\zeta$ Parseval gives
+\[
+ \E_h|\wh B_h(\zeta)|^2
+ =\sum_\alpha |\wh F(\alpha)|^2|\wh F(\alpha-\zeta)|^2
+ \le\|F\|_{U^2}^4 .
+\]
+In particular the selected frequencies satisfy the upper bound
+\begin{equation}\label{anticollision}
+ \max_{\zeta}\pr_h(h\in\mathcal H,\ \xi(h)=\zeta)
+ \le X^{-4u+2\sigma+o(1)}.
+\end{equation}
+
+\subsubsection*{From the convolution to a frequency constraint}
+Taking $c_h=\ind_{\mathcal H}(h)\ov{\wh A_h(\xi(h))}$,
+we have $\E_h|c_h|^2=\mathcal E$ and exactly
+\[
+ \mathcal E=\frac1p\sum_{m\sim M,n\sim N}
+       a_m b_n \E_h c_h\,\ov{F(h+mn)}e_p(-mn\xi(h)).
+\]
+Cauchy--Schwarz in $(m,h)$, with the support kept on the
+second side too, gives after cancellation of $\mathcal E$
+\[
+ X^{-\sigma}\le\mathcal E\ll
+ \E_m \E_h\ind_{\mathcal H}(h)
+ \left|\frac1N\sum_n b_n\ov{F(h+mn)} e_p(-mn\xi(h))\right|^2 .
+\]
+
+Write the two indices in the square as $n+k,n$
+and extend $b_n$ by zero. For $z\in\F_p$ put
+\[
+ T_z(x)=\ov{F(x+z)}F(x),\qquad
+ \chi_z(h)=\ind_{\mathcal H}(h)e_p(z\xi(h)),\quad
+ W_k(t)=\frac1N\sum_n b_{n+k}\ov{b_n}e(nt).
+\]
+Here $\chi_z$ is just a phase with a support restriction.
+The average in $h$ after squaring is
+$\E_h T_{mk}(h+mn)\ov{\chi_{mk}(h)}$. Thus
+\[
+ X^{-\sigma}\ll
+ \E_{m\sim M,\ |k|\le2N}
+ \abs{\sum_{\lambda\in\F_p}\wh T_{mk}(\lambda)
+       \ov{\wh\chi_{mk}(\lambda)}W_k(m\lambda/p)}.
+\]
+Since $\sum_\lambda|\wh T_z(\lambda)|^2\le1$,
+another Cauchy--Schwarz gives
+\begin{equation}\label{windowaverage}
+ X^{-2\sigma}\ll \E_{m,k}
+             \sum_\lambda |\wh\chi_{mk}(\lambda)|^2|W_k(m\lambda/p)|^2.
+\end{equation}
+Expand $|W_k(t)|^2=N^{-1}\sum_{|v|\le2N} w_{k,v}e(vt)$,
+where $|w_{k,v}|\ll1$ and the weights are independent of $m$.
+The exact Fourier identity
+\[
+ \sum_\lambda |\wh\chi_{mk}(\lambda)|^2 e_p(mv\lambda)
+ =
+ \E_h\ind_{\mathcal H}(h)\ind_{\mathcal H}(h+mv)
+      e_p\big(km(\xi(h+mv)-\xi(h))\big)
+\]
+is the point of keeping this side of Cauchy--Schwarz in
+\eqref{windowaverage}. For fixed $v$, let $\mu_v$ be the measure
+of mass at most one on $\T$ obtained by taking uniform $m\sim M,h$
+with both indicators, and mapping them to
+\[
+               m(\xi(h+mv)-\xi(h))/p\pmod1.
+\]
+We do not renormalize after the restriction. Taking absolute values
+after the $m$ average in \eqref{windowaverage} and squaring gives
+\begin{equation}\label{massFourier}
+ X^{-4\sigma}\ll \E_{|v|\le2N,\,|k|\le2N}|\wh\mu_v(k)|^2 .
+\end{equation}
+
+For any such positive measure $\mu$,
+\[
+ \E_{|k|\le2N}|\wh\mu(k)|^2\ll
+       \sup_b\mu(\{t:\|t-b\|_{\T}\le1/N\}).
+\]
+Indeed, majorize the normalized sum by a constant times
+$\frac1J\sum_{|k|<J}(1-|k|/J)|\wh\mu(k)|^2$ with
+$J=\lceil 8N\rceil$. Its kernel in two variables is bounded by
+$O((1+N\|t-t'\|_{\T})^{-2})$. Partition into arcs of length
+$1/N$ and sum the inverse squares. Choose a maximizing centre
+$b_v$ for each $\mu_v$. We conclude from \eqref{massFourier} that
+a proportion $\gg X^{-4\sigma}$ of $(v,m,h)$ have both labels
+defined and
+\begin{equation}\label{edgeevent}
+ \|m(\xi(h+mv)-\xi(h))/p-b_v\|_{\T}\le1/N.
+\end{equation}
+
+\subsubsection*{From the graph to collisions}
+Introduce an independent uniform integer $1\le r\le M$, write
+$h=a+rv$ and $s=r+m$. For each $a\in\F_p$, $|v|\le2N$,
+use the graph with these $r,s$, constrained by $s-r\sim M$,
+with vertices on the two sides restricted by
+$a+rv,a+sv\in\mathcal H$, respectively. The edges are
+\eqref{edgeevent}. Give the vertices labels
+$\xi(a+rv)/p$ and $\xi(a+sv)/p$. The average number of edges
+over $(a,v)$ is $\gg X^{-4\sigma}M^2$. Removing $v=0$ is harmless.
+For a sufficiently small absolute $c_1>0$ put
+$\rho=c_1 X^{-4\sigma}$. Since there are $O(M^2)$ possible edges,
+a proportion $\gg\rho$ of $(a,v)$ with $v\ne0$ have at least
+$\rho M^2$ edges. Lemma~\ref{dense} applies, since $4\sigma<0.001$.
+
+We obtain $\gg\rho^{16}pNM^2 X^{-o(1)}$ tuples $(a,v,s,s')$, $s\ne s'$,
+such that $h_1=a+sv,h_2=a+s'v$ are in $\mathcal H$ and have
+the same selected frequency. For each fixed pair $(h_1,h_2)$ the
+nonzero integer $(s-s')v$ has size at most $8MN<p/2$ and is fixed
+by its residue. The divisor bound gives $X^{o(1)}$ choices of
+$(s-s',v)$, and $O(M)$ choices of $s$, after which $a$ is fixed.
+Consequently two independent uniform elements of $\F_p$ give a
+collision on $\mathcal H$ with probability at least
+$X^{-64\sigma-o(1)}$, since $MN\asymp p$.
+This contradicts \eqref{anticollision}, because the collision
+probability is at most the largest atom and
+\[
+             66\sigma=0.008976 < 0.00968=4u .
+\]
+\end{proof}
+
+\section{Third-order uniformity of the remainder}\label{model}
+We give the quantitative adjustments to the convolution model.
+Only order three is needed. Let $X=MN$, $M,N\ge X^{0.3}$,
+$4000X<p<8000X$ prime, and let $C$ be the preceding convolution
+with divisor-bounded weights (bounded by a fixed power of the divisor
+function). Interchange the two lengths in Proposition~\ref{direct}
+if needed. We adapt the model of \cite[Sections 6--8]{L} by taking
+\begin{equation}\label{modelpars}
+ s=3,\quad \gamma=0.3,\quad b_0=0.01,\quad
+ R=X^{b_0},\qquad T=R^{3/2},\qquad Z=X^{0.00162}.
+\end{equation}
+This exceeds the range for $b_0$ imposed in (36) there.
+
+\subsubsection*{The convolution model}
+Choose smooth functions $\Psi,\Phi$ supported in $(1/2,5),(-1,1)$
+respectively, one-bounded with $\Psi=1$ on $[1,4]$, $\Phi(0)=1$.
+Let $\mathcal K_T(w)=\int_{-T}^T\Phi(t/T)e(tw)\,\dd t$.
+For $n>0$ the model (37) of \cite{L} is
+\[
+ G(n)=\Psi(n/X)\sum_{k\le R}\sum_{y\ge1}
+        \frac{C(y)}{y}\,\mathfrak c_k(n-y)\mathcal K_T(\log(n/y)),
+ \qquad
+ \mathfrak c_k(z)=\sum_{\substack{h\bmod k\\(h,k)=1}}e(hz/k),
+\]
+and $G(n)=0$ for $n\le0$. We view $F=C-G$ on $\F_p$.
+We prove the analogues of (38) and Lemma 6.3 of \cite{L}, namely
+\begin{equation}\label{modelprops}
+ \|G\|_\infty\le X^{o(1)},\qquad
+ \sup_{\theta\in\T}\left|\sum_n F(n)e(n\theta)\right|
+                         \le X^{1+o(1)}R^{-1/2},
+\end{equation}
+and the expansion
+\begin{align}
+ G(n)&=\Psi(n/X)\sum_{\substack{l\le R\\l\mid n}}
+   \sum_{\substack{\chi\ {\rm primitive}\bmod d\\ld\le R}}
+   \int_{-T}^T B_{l,\chi}(t)\chi(n/l)e(t\log n)\,\dd t,
+     \label{expansion}\\
+ \max_l \sum_{\substack{\chi\ {\rm primitive}\bmod d\\ld\le R}}
+    \int_{-T}^T |B_{l,\chi}(t)|\,\dd t&\le X^{o(1)}.\nonumber
+\end{align}
+The sum includes conductor one.
+
+\subsection{Fourier approximation and multiplicative expansion}
+We give the argument in this range explicitly, following
+\cite[Section 6]{L}. In particular we will use \eqref{modelprops}
+and \eqref{expansion} without assuming (36) there.
+
+\subsubsection*{Additive approximation}
+Write $\mathcal K=\mathcal K_1$, so
+$\mathcal K_T(w)=T\mathcal K(Tw)$ and $\int\mathcal K=1$.
+For $X\le y\le4X$ set
+\[
+ E_y(\theta)=\frac{1}{y}\int_0^\infty
+    \Psi(v/X)\mathcal K_T(\log(v/y)) e(\theta(y-v))\,\dd v .
+\]
+Uniformly in $y$, $E_y(\theta)\ll_B(1+X|\theta|/T)^{-B}$
+for any fixed $B$, by integration by parts. The $B$-th derivative
+in $v$ of the weight with its factor $1/y$ has $L^1$ norm
+$O_B((T/X)^B)$ by the Schwartz decay. Also
+\[
+ |E_y(\theta)|+y|\partial_y E_y(\theta)|\ll1,\qquad
+ E_y(\theta)=1+O((1+X|\theta|)/T).
+\]
+Indeed, substituting $w=T\log(v/y)$ gives the integrand
+$\mathcal K(w)\Psi(ye^{w/T}/X)e^{w/T}
+ e(\theta y(1-e^{w/T}))$. On the oscillating factor,
+$y\partial_y=T(1-e^{-w/T})\partial_w$. Integrate by parts in
+$w$ and use $T|1-e^{-w/T}|\ll |w|$ on the support. The last
+estimate follows by comparison with the value of the smooth
+and oscillating factors at $w=0$.
+
+Expanding the Ramanujan sum, Poisson summation in $n$ gives
+\[
+ \sum_n G(n)e(-n\xi)=\sum_{k\le R}\sum_{h\bmod k}^{*}
+ \sum_{\theta\in\xi-h/k+\Z}\sum_y C(y)e(-y\xi)E_y(\theta),
+\]
+where the star requires $(h,k)=1$. At most one lift has
+$|\theta|\le R^3/X$, since $2R^5<X$. The others cost
+$O(X^{1+o(1)}R^{-1})$ by the decay with $B=3$ and $T=R^{3/2}$.
+If $|\theta|\le2R/X$ occurs, its term differs from the transform
+of $C$ by $O(X^{1+o(1)}R/T)$, which suffices.
+
+If no such lift exists, Dirichlet approximation gives a reduced $a/d$
+with $R<d\le\lfloor X/R\rfloor$ and
+$|\xi-a/d|\le 1/(d\lfloor X/R\rfloor)$. For each partial sum
+Cauchy--Schwarz in the $n$ variable of $mn=y$ gives
+\begin{align*}
+ \left|\sum_{y\le V} C(y)e(-y\xi)\right|^2
+ &\ll X^{1+o(1)}\left(N+\sum_{1\le j\le2M}
+                  \min(N,\|j\xi\|_{\T}^{-1})\right)\\
+ &\ll X^{2+o(1)}(M^{-1}+N^{-1}+d^{-1}+d/X).
+\end{align*}
+For the first bound expand the square in the two $m$ variables,
+using that both product cuts leave an interval in $n$.
+For the second, in each block of length $d/2$ the points $j\xi$
+are $1/(2d)$-separated. The last bound is $O(X^{2+o(1)}/R)$.
+Partial summation with $E_y$ bounds the possible remaining lift,
+proving the Fourier estimate in \eqref{modelprops}.
+
+\subsubsection*{Mass of the multiplicative expansion}
+For a primitive character $\chi$ of conductor $d$ and $k=dr$, put
+\[
+ S_{k,\chi}(n)=\sum_{h\bmod k}^*\chi(h)e(hn/k).
+\]
+Orthogonality gives
+\[
+ \mathfrak c_k(n-y)=\frac1{\varphi(k)}
+ \sum_{dr=k}\sum_{\chi\bmod d}^{*}
+            S_{k,\chi}(n)\ov{S_{k,\chi}(y)},
+\]
+where a star on a character sum means primitive. By M\"obius inversion
+of $(h,r)=1$ and the primitive Gauss sum identity,
+\[
+ S_{dr,\chi}(n)=\tau(\chi)\sum_{l\mid(r,n)}
+       l\mu(r/l)\chi(r/l)\ov{\chi(n/l)},\qquad
+                       |\tau(\chi)|^2=d .
+\]
+Here $\tau(\chi)$ denotes the Gauss sum, including the case $d=1$.
+These identities and the integral defining $\mathcal K_T$ give the
+shape \eqref{expansion} after conjugating the character index.
+
+For completeness, if $TR^2\le V\le4X$ and $a_v\ll X^{o(1)}$,
+the multiplicative large sieve \cite[Theorem 7.13]{IK} gives
+\begin{equation}\label{hybrid}
+ \sum_{d\le R}\sum_{\chi\bmod d}^*\int_{-T}^T
+ \left|\sum_{v\sim V}\frac{a_v}{v}\chi(v)e(-t\log v)\right|^2\dd t
+ \le X^{o(1)} .
+\end{equation}
+To see this, multiply the Dirichlet polynomial by the Fourier
+transform of $\ind_{[0,1/(3T)]}$, of modulus $\gg1/T$ on this
+range. Plancherel leaves interval sums with
+$\sigma-1/(3T)\le\log v\le\sigma$, integrated in $\sigma$.
+Apply the sieve on intervals of length $O(V/T)$ and integrate.
+The bound is $O(T(R^2+V/T)\sum_{v\sim V}|a_v/v|^2)$, as claimed.
+
+In the expansion for a fixed $l$, the absolute mass to be bounded
+is at most
+\[
+ \sum_{\substack{r\le R\\l\mid r}}\sum_{e\mid r}
+ \sum_{d\le R/r}\frac{d l e}{\varphi(dr)}
+ \sum_{\chi\bmod d}^*\int_{-T}^T
+  \left|\sum_{e\mid y}\frac{C(y)}y\chi(y/e)e(-t\log y)\right|\dd t .
+\]
+For $y=mn$, take $e_1=(e,m)$ and $e_2=e/e_1$.
+Write $m=e_1 m'$, $n=e_2 n'$ with $(m',e_2)=1$.
+The inner sum factors into a sum of products of two polynomials
+as in \eqref{hybrid} with the common factor $e(-t\log e)/e$.
+Both reduced lengths are at least $X^{0.3}/R\ge TR^2$.
+Cauchy--Schwarz and \eqref{hybrid} bound the summed and integrated
+absolute value by $X^{o(1)}/e$ for fixed $e,r$.
+Since $d/\varphi(dr)\le X^{o(1)}/r$, the total is at most
+$X^{o(1)}\sum_{r\le R,l\mid r}(l/r)\tau(r)\le X^{o(1)}$.
+This proves the mass bound and hence the supremum estimate by
+summing over divisors of each $n$.
+
+\subsection{Large parameters in the model}
+In particular Parseval gives
+\[
+ \|F\|_{U^2}^4\le\|\wh F\|_\infty^2\|F\|_2^2\le X^{o(1)}R^{-1}.
+\]
+Split \eqref{expansion} at $\max(d,|t|)=Z$ into $G_{\rm lo}$ below
+the threshold and $G_{\rm hi}$ at or above it.
+
+\begin{lem}[Local estimate at order three]\label{localchar}
+For $\chi$ primitive modulo $d$ one has
+$\|\chi\|_{U^3(\Z/d\Z)}\ll d^{-1/24+o(1)}$.
+\end{lem}
+\begin{proof}
+By the Chinese remainder theorem it suffices to work modulo
+$p_1^a\parallel d$. Write $l=p_1$ in this proof.
+At $a=1$, outside $O(1/l)$ of the increment triples the eight shifts
+are distinct. The Weil bound \cite[Theorem 5.41]{LN} gives
+$O(l^{-1/2})$ for the normalized sum over the base, since the product
+polynomial has a simple root (replace the conjugates by the
+order-minus-one power), as in \cite[Lemma 7.2]{L}.
+
+For $a\ge2$ put $k=\lfloor a/2\rfloor$. The restriction
+$\chi(1+l^{a-k}z)=e(uz/l^k)$ has $l\nmid u$ by primitivity.
+For $D_h(x)=\chi(x+h)\ov{\chi(x)}$ average a Fourier coefficient
+at $\xi$ over translations of $x$ by $l^{a-k}z$.
+A contributing $x$ has $x,x+h$ units, and the average vanishes unless
+\[
+                  \xi x(x+h)\equiv -u h\pmod {l^k}.
+\]
+For $v=v_l(h)<k$ this requires $v_l(\xi)=v$ and, on dividing by
+$l^v$, gives a monic quadratic after multiplication by a unit,
+modulo $l^{k-v}$. Its roots occupy at most two classes modulo
+$l^{\lceil(k-v)/2\rceil}$. Otherwise Lagrange interpolation at
+three roots in distinct classes would make the leading coefficient
+divisible by $l$, since the two denominator factors have total
+valuation at most $2(\lceil(k-v)/2\rceil-1)<k-v$.
+This also covers $l=2$. Therefore
+\[
+ \sum_\xi|\wh D_h(\xi)|^4\le\|\wh D_h\|_\infty^2
+ \le 4 l^{-(k-v)_+},
+\]
+using the trivial bound for $v\ge k$ and $v_l(0)=\infty$.
+Averaging over $h$ gives $O((k+1)l^{-k})$ for the eighth power
+of the $U^3$ norm. Since $k\ge a/3$, multiplication over prime
+powers and the divisor bound give the result.
+\end{proof}
+
+\begin{lem}[Large conductors and frequencies]\label{large}
+With \eqref{modelpars}, $\|G_{\rm hi}\|_{U^3(\F_p)}
+\ll X^{o(1)} Z^{-1/96}$.
+\end{lem}
+\begin{proof}
+We use the separation of local and real variables of \cite[Section 7.2]{L}
+and give the changed estimate on the local side. Expand the eight
+vertices in \eqref{expansion}, with parameters $(l_\omega,d_\omega,
+\chi_\omega,t_\omega)$. Put $L_\omega=x+\omega\cdot h$ and
+$P=\prod_\omega l_\omega d_\omega\le R^8$. There is no wrap on
+the support. Split the four cube variables into residue classes
+modulo $P$. Up to bounded global factors, the main term for fixed
+parameters is the product of the complete local cube average of
+\[
+       F_\omega(y)=\ind_{l_\omega\mid y}
+                       \chi_\omega(y/l_\omega)
+\]
+and the real cube integral of $\Psi(y)e(t_\omega\log y)$, with the
+usual conjugations. Indeed comparison of the rescaled sum to the
+integral costs $O(P(1+T)/X)$ by the first derivative bound.
+Summed with the coefficient masses, this is
+$O(X^{-1+o(1)}R^{16}(1+T))\ll X^{-1/2}$.
+
+Write $\rho(\mathbf l)$ for the density of the divisibilities
+$l_\omega\mid L_\omega$. To separate the characters use the
+least common multiple, setting
+\[
+ J=\lcm_\omega l_\omega,\qquad
+ b_\omega=J/l_\omega,\qquad g_\omega=(d_\omega,b_\omega).
+\]
+Condition on the four variables modulo $J$, subject to these
+divisibilities. In the remaining average the $\omega$-th
+character becomes $\chi_\omega(v_\omega+b_\omega z)$ for a
+fixed integer $v_\omega$, evaluated at the new linear form
+$z=x'+\omega\cdot h'$. Its period divides $P/J$ since
+$d_\omega\mid P/J$. By Gowers--Cauchy--Schwarz we may take the
+product of the eight $U^3$ norms on $\Z/(P/J)\Z$.
+
+For one such norm suppress the subscript $\omega$. As in
+\cite[Lemma 7.3]{L}, the eighth power equals
+$g^4\|\chi\,\ind_{\,\cdot\,\equiv v\bmod g}\|_{U^3(\Z/d\Z)}^8$,
+by conditioning a uniform cube on its base and three increments
+modulo $g$. The indicator has Fourier $\ell^1$ norm one.
+Lemma~\ref{localchar}, modulation invariance and the trivial bound
+therefore give
+\[
+ \|\chi(v+b\,\cdot)\|_{U^3}
+ \le X^{o(1)}\min(1,g^{1/2}d^{-1/24})
+ \le X^{o(1)}g^{1/8}d^{-1/96}.
+\]
+The corresponding real norm is $O((1+|t|)^{-1/48})$,
+using Lebesgue integrals in the definition, as in
+\cite[Lemma 7.4]{L}. Indeed in the eighth power the region with
+some $|h_i|\le |t|^{-1/6}$ has volume $O(|t|^{-1/6})$ for
+$|t|\ge2$. Elsewhere the derivative in the base variable of the
+alternating sum of logarithms is
+$6 h_1h_2h_3\int_{[0,1]^3}(x+u\cdot h)^{-4}\,\dd u$
+up to sign. It is monotone on the common interval of support
+and has modulus $\gg |t|^{-1/2}$, so the first derivative test
+suffices. Real Gowers--Cauchy--Schwarz applies to all eight vertices.
+
+Every vertex in the high part satisfies $\max(d_\omega,|t_\omega|)\ge Z$.
+For the product of local and real integrals we thus obtain
+\[
+       X^{o(1)} Z^{-8/96}\rho(\mathbf l)
+                  \prod_\omega g_\omega^{1/8}.
+\]
+We claim that, uniformly for fixed $l_0,d_0$,
+\begin{equation}\label{localweight}
+ \sum_{(l_\omega\le R)_{\omega\ne0}}\rho(\mathbf l)\,g_0
+                        \le X^{o(1)}/l_0 .
+\end{equation}
+Take the four variables uniform modulo a multiple of
+$\lcm(1,\ldots,\lfloor R\rfloor)$. Condition on $x$ with $l_0\mid x$.
+The quotient $J/l_0$ divides
+$\lcm_{\omega\ne0}l_\omega$. Majorize $g_0$ by
+$\sum_{e\mid d_0}e\,\ind_{e\mid\lcm_{\omega\ne0}l_\omega}$.
+For each exact prime power in $e$ choose one nonorigin vertex
+whose $l_\omega$ it divides. There are at most $7^{\omega(e)}$
+assignments. For a fixed assignment all the resulting prime power
+divisibilities on $L_\omega$ hold with probability exactly $1/e$.
+Indeed each nonzero Boolean row has a unit entry, and the assigned
+prime powers are pairwise coprime.
+
+To count the possible $l_\omega$ on this event it suffices to insert
+$\prod_{\omega\ne0}\tau_R(L_\omega)$, with
+$\tau_R(y)=\sum_{l\le R}\ind_{l\mid y}$. Its fixed moments are
+$X^{o(1)}$ by H\"older, since each $L_\omega$ is uniform for fixed
+$x$. For a single variable the $k$-th moment is bounded by
+$\sum_{j\le R^k}\tau(j)^k/j$ on grouping by the least common
+multiple. H\"older with any fixed large integer $A$ bounds the
+expectation on the assigned event by $X^{o(1)}e^{-1+1/A}$.
+Summing the weights $e$ over $e\mid d_0$ now costs at most
+$X^{o(1)} R^{1/A}$. Since $A$ is arbitrary, restoring the
+density $1/l_0$ proves \eqref{localweight}.
+
+Finally use H\"older with eight equal exponents on the measure
+$\rho(\mathbf l)\prod_\omega |B_{l_\omega,\chi_\omega}(t_\omega)|$
+with summation and integration as in \eqref{expansion}.
+For each vertex we need the first moment of $g_\omega$ on this
+measure. By cube symmetry it suffices to consider the origin.
+Sum the masses at the other seven vertices for fixed $\mathbf l$,
+use \eqref{localweight} for fixed parameters at the origin, and
+then the mass bound there and $\sum_{l_0\le R}1/l_0\ll\log X$.
+This gives $X^{o(1)}$ for each required moment. The eighth power
+is at most $X^{o(1)}Z^{-8/96}$, proving the lemma.
+\end{proof}
+
+\subsection{Small parameters and the norm bound}
+We check the low contribution in the enlarged range, following
+\cite[Section 8.3]{L}. Put $B=\|F\|_{U^3}$ and
+$\mathcal M(f)=\sum_\xi \max_h|\wh{\Delta_h f}(\xi)|^2$.
+For the mixed cube,
+\begin{equation}\label{mixedlow}
+ |\mathcal U(f;F)|\le\mathcal M(f)^{1/4}\|F\|_{U^2}B^6.
+\end{equation}
+Indeed, split the two opposite faces perpendicular to the last
+increment. For fixed first two increments the bases of these faces
+are independent. Cauchy--Schwarz in the first two increments gives
+$B^8$ from the face with $F$ everywhere. Expanding the square on the
+other face and using Fourier inversion on the two-dimensional
+cube gives
+\[
+ |\mathcal U(f;F)|^2
+ \le B^8 \sum_\xi \max_y|\wh{\Delta_y f}(\xi)|
+                         \E_h|\wh{\Delta_h F}(\xi)|^3 .
+\]
+Use Cauchy--Schwarz in $h$ and then in $\xi$, with the fixed-frequency
+second moment at most $\|F\|_{U^2}^4$ as in the proof of
+Proposition~\ref{direct}, and fourth moments summing to $B^8$.
+This proves \eqref{mixedlow}.
+
+In $\Delta_h G_{\rm lo}$ there are just two model factors.
+On a nonempty overlap take the centred lift of $h$ so the two
+arguments are ordinary integers. A fixed local factor in
+\eqref{expansion} is a combination of at most $d\le Z$ residue
+indicators modulo $ld$. On intersecting the two indicators the
+new modulus $m$ is the lcm of their moduli, hence at most $R^2$.
+The archimedean weights together have variation $O(1+Z)$.
+Expand each class in additive characters and sum by parts.
+For fixed $m$ both divisors $l$ divide $m$, so there are
+$X^{o(1)}$ possibilities before using the mass bound.
+Uniformly in $h$ this gives
+\[
+ |\wh{\Delta_h G_{\rm lo}}(\xi)|
+ \ll X^{o(1)}Z^3\sum_{m\le R^2}\frac1m
+          \sum_{b\bmod m}\frac{1}{1+X\|\xi/p-b/m\|_{\T}} .
+\]
+Each reduced fraction of denominator $q$ carries weight
+$O((\log X)/q)$. The fractions are separated by $R^{-4}\ge X^{-1}$
+and the Fourier points are $1/p$ apart. Thus the positive kernel
+in the display has row and column sums $O(\log X)$ on the reduced
+fractions and the Fourier points. Cauchy--Schwarz with these weights
+and $\sum_{q\le R^2}\varphi(q)/q^2\ll\log X$ give
+$\mathcal M(G_{\rm lo})\le X^{o(1)} Z^6$.
+
+\begin{prop}[Uniformity for the convolution]\label{normbound}
+With the above choices,
+\[
+             \|F\|_{U^3(\F_p)}\ll X^{-1.65\cdot10^{-5}}.
+\]
+An interval restriction costs at most a factor $O(\log X)$.
+\end{prop}
+\begin{proof}
+We have $\|F\|_{U^2}\ll X^{-0.00248}$ and
+$\|F\|_\infty\le X^{o(1)}$. Put $B=\|F\|_{U^3}$.
+Insert $C-G_{\rm lo}-G_{\rm hi}$ at the origin. For $C$ use
+Proposition~\ref{direct} after dividing all weights and the seven
+other functions by upper bounds $X^{o(1)}\ge1$. The normalized
+function satisfies the hypothesis with $u=0.00242$. For the low
+part use \eqref{mixedlow} and the preceding estimate of
+$\mathcal M(G_{\rm lo})$, giving $X^{o(1)}Z^{3/2}\|F\|_{U^2}B^6$.
+For the high part keep all seven powers of $B$ in the
+Gowers--Cauchy--Schwarz inequality and apply Lemma~\ref{large}.
+Thus
+\[
+ B^8\ll X^{o(1)}\left(
+ X^{-0.000136}+X^{-0.000068}B^4+ X^{-0.00005}B^6
+   + X^{-0.000016875} B^7 \right) .
+\]
+If $B>0$, divide by the power of $B$ in a largest term.
+The four resulting savings in the exponent of $B$ are
+$0.000017$, $0.000017$, $0.000025$ and $0.000016875$,
+each strictly greater than $0.0000165$. Interval restriction follows by the
+Fourier expansion of an interval and modulation invariance of $U^3$.
+\end{proof}
+
+\section{Amplification on the longer side}\label{rawsection}
+The amplification originates in the work of Duke, Friedlander
+and Iwaniec \cite{DFI}. We use Pouly's argument \cite{B} in Li's corrected form
+\cite[Section 4]{L}. The useful extra information at the prime-counting
+stage is that we can always put the convolution on the longer side.
+This permits a one-sided estimate for $M/Y$ in the count
+of repeated directions.
+Throughout the rest of the paper $a$ is a fixed nonzero integer.
+Put
+\begin{equation}\label{amplpars}
+ \begin{gathered}
+ c=1.6\cdot10^{-5},\quad \lambda=c/32,\quad L=Y^\lambda,\quad
+ E=L^{1/24},\qquad H=L^{0.09},\qquad D_*=L^{0.36}.
+ \end{gathered}
+\end{equation}
+Here $H$ is the cutoff for gcds. For fixed $B_0>0$ assume
+\begin{equation}\label{lengths}
+ MN\asymp Y^2,\quad S=M/Y,\quad T=Q/Y,\quad
+ 1\ll S\ll E,\qquad (\log Y)^{-B_0}\ll T\ll E.
+\end{equation}
+We have $N\asymp Y/S$. Write $U_0=\max(1,S/T)$.
+Powers of $1/T$ where needed can be absorbed into $Y^{o(1)}$.
+Here $T$ is a modulus ratio, unrelated to the Mellin cutoff.
+
+\begin{prop}[Congruence for a uniform weight]\label{raw}
+Let $10M<p_0<20000M$ be prime and let $F,\xi$ be one-bounded
+on $m\sim M,n\sim N$, respectively, and zero elsewhere.
+If $\|F\|_{U^3(\F_{p_0})}\le Y^{-c}$, then
+\[
+ \mathcal S=\sum_{\substack{q\sim Q\\(q,a)=1}}
+         \abs{\sum_{mn\equiv a\bmod q} F(m)\xi_n}
+ \ll_{a,B_0} Y^2 L^{-1/1000}.
+\]
+\end{prop}
+\begin{proof}
+We take three squares, keeping track of the ratios in \eqref{lengths}.
+\subsubsection*{The first square}
+Linearize the absolute values by coefficients $\gamma_q$ of modulus
+at most one, supported on $(q,a)=1$. Write $\mathcal P(n)$ for the
+primes $p\sim L$ not dividing $n$ and $P(n)=|\mathcal P(n)|$.
+Since $n$ has $O(\log Y)$ distinct prime divisors,
+$P(n)\gg L/\log L$ uniformly. On the congruence, $(n,q)=1$.
+Group the average over $\mathcal P(n)$ by $qp\bmod n$ to obtain
+\[
+ \mathcal S=\sum_{n\sim N}\frac{\xi_n}{P(n)}
+ \sum_{h\bmod n}^* \sum_{\substack{q\sim Q,\ p\in\mathcal P(n)\\
+                                   qp\equiv h\bmod n}}
+ \gamma_q\sum_{\substack{m\sim M\\mn\equiv a\bmod q}}F(m).
+\]
+Cauchy--Schwarz in $(n,h)$ gives the first factor
+$\sum_{n\sim N}|\xi_n|^2\varphi(n)/P(n)^2\ll Y^{o(1)}N^2/L^2$
+in the bound for $\mathcal S^2$. The second is the expanded
+square with $q_1 p\equiv q_2\ell\bmod n$,
+$m n\equiv a\bmod q_1$, $m_2 n\equiv a\bmod q_2$, and weights
+$\gamma_{q_1}\ov{\gamma_{q_2}}F(m)\ov{F(m_2)}$.
+For fixed $q_i,n$ each $m$ variable has $O(U_0)$ choices.
+For fixed $q_i,m$ the number of possible $n$ is $O(1+N/Q)=Y^{o(1)}$.
+
+When $q_1p=q_2\ell$ the second factor costs at most
+$Y^{o(1)}NQLU_0^2$ by the divisor bound. Otherwise $n$ divides a
+nonzero integer, and $p=\ell$ or $(q_1q_2,p\ell)>1$ costs
+$Y^{o(1)}Q^2LU_0^2$. Discard also $g=(q_1,q_2)>H$ at cost
+$Y^{o(1)}Q^2L^2U_0^2/H$ by summing $g^{-2}$. In the rest write
+\[
+ q_1=gs,\quad q_2=gt,\quad (s,t)=1,\quad
+ sp-t\ell=rn,\qquad 0<|r|\ll LST/g.
+\]
+Since $(sp,t\ell)=1$, we have $(rn,stp\ell)=1$.
+Keep only
+\begin{equation}\label{retained}
+                 |r|\ge LST/H,\qquad (m,r)\le H.
+\end{equation}
+Given $g,s,m,\ell$, take the $Y^{o(1)}$ possible $n$ and count
+the rejected nonzero $r$. There are $O(Y^{o(1)} LST/H)$, by
+counting small values and multiples of divisors of $m$ larger than
+$H$. The class $sp\equiv rn\bmod\ell$ leaves $O(1)$ choices of $p$,
+and $t$ follows. Thus the loss is
+$\ll Y^{o(1)}QML^2 ST U_0/H$.
+Multiplying by the first factor and dividing by $Y^4$, these
+discards contribute $O(Y^{o(1)}E^2/H)$, since
+$(T/S)^2 U_0^2\ll E^2$ and $T^2 U_0\ll E^2$.
+Denoting the remaining second factor by $\mathcal W$, we have
+\begin{equation}\label{first}
+ \frac{\mathcal S^2}{Y^4}\ll Y^{o(1)}
+      \left(\frac{E^2}{H}+
+              \frac{|\mathcal W|}{Y^2L^2S^2}\right).
+\end{equation}
+
+\subsubsection*{Second square and the minor}
+Take the unique $su-tv=a$, $1\le u\le t$.
+As in \cite[(17)--(18)]{L}, the congruences give
+\begin{equation}\label{recover1}
+ \ell m=js+rv,\qquad p m_2=kt+ru,\qquad
+ |j|,|k|\ll Lg(S/T+ST)\ll Y^{o(1)} Lg E^2 .
+\end{equation}
+Indeed reduce $rn=sp-t\ell$ modulo $s$ and $t$ and cancel $n$.
+The full lift back to the original moduli is equivalent to
+\begin{equation}\label{recover2}
+ g\ell\mid vp-u\ell+jn,\qquad gp\mid vp-u\ell+kn.
+\end{equation}
+Indeed direct substitution gives
+\[
+ s(vp-u\ell+jn)=\ell(mn-a),\qquad
+ t(vp-u\ell+kn)=p(m_2n-a).
+\]
+These equalities also prove the converse without requiring $(g,st)=1$.
+Keep $(g,s,t,\ell)$ outside Cauchy--Schwarz. With
+$z=(p,r,j,k)$ and $B_z=F(m)\ov{F(m_2)}$ when all conditions hold
+and zero otherwise, we obtain
+\[
+ |\mathcal W|^2\ll Q^2L\,\mathcal V,\qquad
+       \mathcal V=\sum_{g,s,t,\ell}\abs{\sum_z B_z}^2.
+\]
+For fixed outer variables and $p$, $n$ divides $sp-t\ell\ne0$.
+There are at most $Y^{o(1)}Q^2 L^2 U_0^2$ single terms and
+$Y^{o(1)}Q^2L^3 U_0^4$ terms in the square.
+
+With primes on variables denoting the second copy, set
+\begin{align}
+ d&=\frac{jr'-j'r}{\ell}=\frac{r'm-rm'}s,\quad
+ b=jt+ru,\quad b'=j't+r'u, \label{minor}\\
+ X_0&=(m,m')^{\mathsf T},\qquad B=(b,b')^{\mathsf T}.\nonumber
+\end{align}
+The denominators $\ell$ and $s$ in \eqref{minor} are coprime, so $d$ is integral.
+Using $|r|,|r'|\ll LST/g$ gives $|d|\ll LS^2$. Retain only
+\begin{equation}\label{mincut}
+             |d|>LS^2/D_*,\qquad rk'-r'k\ne0 ,
+\end{equation}
+and write $\mathcal V_*$ for this part.
+For fixed outer variables and $z$, each $d$ determines $r'$ in
+a class modulo $|r|/(m,r)\ge LST/H^2$. This leaves $O(H^2)$ choices,
+then fixes $m'$, gives $Y^{o(1)}$ choices of $n'$ and determines
+$p'$. There are $O(U_0)$ choices of $m'_2$. The rejected minors
+thus cost $Y^{o(1)}Q^2L^3 S^2 H^2 U_0^3/D_*$. For the second exclusion
+$r p'm'_2=r' p m_2$ forces $p'\mid p m_2$, giving $Y^{o(1)}$ choices
+of $p',n'$ and $O(U_0^2)$ choices for both new $m$ variables.
+Divide by the scale $V_0=Y^2L^3 S^4/T^2$. Since
+$T^4 U_0^3/S^2\ll E^4$ and $(T/S)^4 U_0^4\ll E^4$,
+\begin{equation}\label{second}
+ \frac{|\mathcal V-\mathcal V_*|}{V_0}
+   \ll Y^{o(1)}\left(\frac{E^4H^2}{D_*}+\frac{E^4}{L}\right).
+\end{equation}
+
+\subsubsection*{Third square}
+We have $\det(X_0,B)=ad$ and $sb=t\ell m+ar$ with the analogous
+formula for $b'$, whence $b,b'\asymp LM$. For fixed $X_0$
+with $h=(m,m')$, $h\mid ad$ gives $O_a(LS^2/h)$ nonzero minors,
+and the possible $B$ for one minor are spaced by $X_0/h$.
+Thus there are $O_a(Y^2L^2S^4)$ matrices. Each matrix determines $d$.
+Given $\pi=(g,\ell,z,z')$ we recover
+\begin{equation}\label{recover3}
+ s=\frac{r'm-rm'}d,\quad v=\frac{jm'-j'm}d,\quad
+ t=\frac{r'b-rb'}{\ell d},\quad u=\frac{jb'-j'b}{\ell d}.
+\end{equation}
+The remaining two arguments are
+\[
+ L_{\pi,1}(B)=\frac{b+(k-j)t}{p},\qquad
+ L_{\pi,2}(B)=\frac{b'+(k'-j')t}{p'}.
+\]
+Their numerator rows after clearing denominators $p\ell d,p'\ell d$
+are $(kr'-rj',r(j-k))$ and $((k'-j')r',jr'-k'r)$, whose determinant
+is $\ell d(kr'-k'r)\ne0$. Call $\pi$ admissible if the recoveries
+give a retained term. Cauchy--Schwarz to remove $F(m)\ov{F(m')}$
+now gives
+\[
+ |\mathcal V_*|^2\ll Y^2 L^2 S^4\,\mathcal U,\qquad
+ \mathcal U=\sum_{X_0,B}
+   \abs{\sum_{\pi\ {\rm admissible}}
+           \ov{F(L_{\pi,1}(B))}\,F(L_{\pi,2}(B))}^2 .
+\]
+
+\subsubsection*{Repeated directions}
+We give the refined count, including the free variable in
+\cite[Lemma 4.3]{L}. At fixed $(X_0,B)$ and a fixed primitive
+direction $(A,C)$, suppose $(kr'-rj',r(j-k))=h_0(A,C)$.
+If a term exists then $A,C$ have polynomial size in $Y$.
+The equality $p\ell d m_2=h_0(Ab+Cb')\ne0$ shows that $p$ divides
+the fixed integer $Ab+Cb'$ or $h_0$. In the second case
+$p\mid j-k$ since $(p,r)=1$, and $p\mid b$.
+Thus $p$ has $Y^{o(1)}$ choices.
+The identity $s(pm-b)=r(mn-a)$ with $(r,s)=1$ gives
+$r\mid pm-b\ne0$, also allowing $Y^{o(1)}$ choices.
+
+By \eqref{recover3}, $r'm\equiv rm'$ and $r'b\equiv rb'$
+modulo $|d|$. Hence $r'$ lies in at most one class modulo
+$|d|/(m,b,d)$, and $(m,b)\le |a|(m,r)\ll_a H$.
+By \eqref{mincut} this leaves $O(1+D_*HT/S)$ choices.
+The prime $\ell$ divides $r'b-rb'=\ell d t\ne0$.
+Since $r'\mid p'm'-b'$ and $|r'|/(m',r')\ge LST/H^2$,
+there are $O(1+H^2/(ST))$ choices of $p'$.
+Together the two parenthesized counts are $O(D_*H^3)$, since
+$D_*HT/S$ and $H^2/(ST)$ both tend to infinity and $S\gg1$.
+
+There are at most $H$ choices of $g$. We now know $s,t$ and
+hence $u,v,j,j'$. The direction fixes $k$ by
+$k(Cr'+Ar)=r(Aj+Cj')$, whose left coefficient cannot vanish
+since the two rows $(r,r'),(j,j')$ are independent.
+For $k'$ use \eqref{recover2}. As $(n',gp')=1$ the residue
+of $k'$ modulo $gp'$ is determined. Also $p'm'_2=k't+r'u$
+restricts $k'$ to an interval of length $O(p'M/t)$.
+Thus it costs $O(1+M/Q)=O(U_0)$ choices.
+Interchanging copies covers the second direction as well.
+The multiplicity is at most $Y^{o(1)}D_*H^4 U_0$.
+The terms of $\mathcal U$ having a repeated direction therefore cost
+\begin{equation}\label{repeatbound}
+ \ll Y^{o(1)} Q^2 L^3 U_0^5 D_*H^4
+ \ll \frac{Y^{2+o(1)}L^4 S^4}{T^4}\,
+            \frac{E^6 D_* H^4}{L},
+\end{equation}
+since $T^6 U_0^5/S^4\ll E^6$.
+
+\subsubsection*{Four distinct directions}
+Fix $d,\pi,\widetilde\pi$ in the remaining terms. We record explicitly
+the size and congruence checks in the change of coordinates of
+\cite[Section 4.6]{L}. Each prime is at most $2L$,
+$|r|,|r'|\ll LE^2$, $|d|\ll LE^2$, and
+$|j|,|k|,|j'|,|k'|\ll Y^{o(1)} LHE^2$.
+The number of triples is at most $L^{22}$, since
+\[
+ 1+2/24+2\left(0.09+3+2(1+2/24)+4(1+0.09+2/24)\right)<22 .
+\]
+At $\det(B,X_0)=-ad$, the recoveries give $su-tv=a$.
+Enforce $(gst,a)=1$ so $(s,t)=1$. Integrality in
+\eqref{recover3} uses denominator $\ell d$, and integrality of
+$n=(sp-t\ell)/r$ adds a factor $|r|$. The conditions
+\eqref{recover2} then add $g\ell$ and $gp$ by divisibility.
+The same checks apply to the primed variables. Integrality of
+$m_2,m'_2$ uses $p\ell d,p'\ell d$. The gcd conditions of
+\eqref{retained} are on $m,m'$ themselves, and the other required
+coprimalities follow from the lifted congruences or involve only
+fixed small integers. For example $(n,gst)=1$ follows from
+$mn\equiv a\bmod gs$, $m_2 n\equiv a\bmod gt$ and $(a,gst)=1$.
+The condition $(rn,stp\ell)=1$ follows from $(sp,t\ell)=1$.
+Thus each common modulus can be taken to divide
+$|a g\ell^2 drr'pp'|$, of size $O_a(L^{7+0.09+6/24})$.
+In particular, writing $s=S_1/d$, $t=T_1/(\ell d)$ with
+integral linear numerators gives $n=(pS_1-T_1)/(dr)$.
+The two conditions in \eqref{recover2} can therefore be tested
+modulo $|g\ell^2dr|$ and $|gp\ell dr|$, respectively.
+All these tests remain valid when the divisors share primes.
+The product for the two choices is at most $L^{16}$.
+
+The size restrictions, including $1\le u\le t$, are a bounded
+number of linear inequalities. After clearing denominators their
+coefficient heights, and those of the four forms, are below $L^4$
+by \eqref{recover1}--\eqref{recover3}. Indeed the numerator rows
+of the recoveries at common denominator $\ell d$ have entries
+$O(Y^{o(1)}L^2 HE^2)$ and the recovery of $n,n'$ costs at most
+another $O(L)$. We may impose explicitly the redundant bounds
+$b,b'\asymp LM$, $m,m'\sim M$ with absolute constants, for instance
+$LM/3\le b,b'\le 9LM$ for large $Y$.
+The factors $\gamma_q$ and $\xi_n$ have already been
+removed by the first two squares.
+
+Apply Proposition~\ref{columnprop} with $v=B$, $w=X_0$,
+$H_1=L^{16}=Y^{8\cdot10^{-6}}$, $V_1=LM/3$, $W_1=3M$,
+$D=-ad$ and $U=L^{24}$. The four functions are $F$ or its
+conjugate. Thus the exponent in the hypothesis of that proposition
+can be taken to be $2c$ in the present notation. For every content $h\mid |ad|$ we have
+$h\ll_a LE^2$, $p_0\asymp M$ and
+\[
+ \frac{hW_1}{V_1}(p_0+V_1/h)^2
+ \ll M^2(h/L+1+L/h)\ll M^2 L .
+\]
+As $Y^{-2c}=L^{-64}$, the whole contribution from distinct
+directions is at most
+\begin{align*}
+ &Y^{2-2\cdot10^{-5}}L^{22}
+   +Y^{o(1)} L^{22} M^2 L
+        \left(L^{-24}+L^{16+24-64}\right)
+       \ll Y^2 L^{-1/2}.
+\end{align*}
+This is smaller than the allowed bound in \eqref{repeatbound}.
+
+\subsubsection*{Power check}
+The ratios in \eqref{first}, \eqref{second} and \eqref{repeatbound}
+satisfy
+\[
+ \frac{E^2}H=L^{-1/150},\qquad
+ \frac{E^4H^2}{D_*}=L^{-1/75},\qquad
+ \frac{E^6 D_* H^4}{L}=L^{-0.03}.
+\]
+Consequently $\mathcal V/V_0\ll Y^{o(1)}L^{-1/75}$
+and $|\mathcal W|/(Y^2L^2 S^2)\ll Y^{o(1)}L^{-1/150}$.
+Taking the square root in \eqref{first} gives the claimed
+$L^{-1/1000}$ with room.
+\end{proof}
+
+\section{The central convolution in arithmetic progressions}\label{central}
+For this step the modulus is already near $Y$, and only a single
+fixed residue is needed. Let $M=U V$, $\min(U,V)\ge M^{0.3}$ and
+assume \eqref{lengths}. Let $\alpha_u,\beta_v,\xi_n$ be supported
+on $u\sim U,v\sim V,n\sim N$, respectively, bounded by fixed powers
+of the divisor function. Write $C=\alpha*\beta$ for Dirichlet
+convolution. Assume that $\xi$ satisfies the Siegel--Walfisz
+condition of \cite[(4)]{L}, namely for $(a',k)=1$, $j,k\ge1$,
+every interval $I\subset (N,2N]$ and every $A>0$,
+\begin{equation}\label{sw}
+ \sum_{\substack{n\in I\\n\equiv a'\bmod k\\(n,j)=1}}\xi_n
+ -\frac1{\varphi(k)}\sum_{\substack{n\in I\\(n,jk)=1}}\xi_n
+ \ll_A N\tau(j)^{B_1}(\log N)^{-A}
+\end{equation}
+for a fixed $B_1$. Here $\tau$ is the divisor function.
+\begin{prop}[The central convolution]\label{centralprop}
+With $a$ fixed, under \eqref{lengths} and the hypotheses just
+stated, one has
+\begin{equation}\label{centralbound}
+ \sum_{\substack{q\sim Q\\(q,a)=1}}\left|
+ \sum_{m,n} C(m)\xi_n
+ \left(\ind_{mn\equiv a\bmod q}-\frac{\ind_{(mn,q)=1}}{\varphi(q)}\right)
+ \right|\ll_{a,A} Y^2(\log Y)^{-A}
+\end{equation}
+for every $A>0$. The constants can also depend on the fixed bounds
+on the coefficients and in \eqref{lengths}, \eqref{sw}.
+\end{prop}
+\begin{proof}
+First, in \eqref{centralbound} discard every modulus $q$ whose
+powerful part $f$ exceeds $Y^{0.0001}$. Here $f$ is the product of
+the exact prime powers of exponent at least two in $q$.
+Every powerful integer is of the form $b^2c^3$, whence
+$\sum_{f>Z,\ f\ \mathrm{powerful}}1/f\ll Z^{-1/2}$ by summing in
+$b$ first. There are $O(QY^{-0.00005})$ discarded moduli.
+In the original sum, before splitting $C$, each costs
+$O(Y^{2+o(1)}/Q)$ by counting products $mn\asymp Y^2$ in the
+progression and bounding the multiplicity by the divisor bound.
+Their total is negligible. All modulus sums in this section below
+are restricted to the remaining moduli.
+
+\subsubsection*{The remainder and the conductor projections}
+Put $R=M^{0.01}$, $T_0=R^{3/2}$, $W=R^{1/10}$. For $(a,q)=1$ use
+\[
+ P_Z(l)=\frac1{\varphi(q)}
+   \sum_{\substack{\chi\bmod q\\\operatorname{cond}(\chi)\le Z}}
+              \ov{\chi(a)}\chi(l),\qquad D_q(l)=\ind_{l\equiv a\bmod q}.
+\]
+Take the model with $X=M$ and a prime $4000M<p_0<8000M$.
+In the next identity $G$ and $F=C-G$ are restricted to $(M,4M]$.
+Use the decomposition, with the coefficient evaluated at $m$
+and the projection at $mn$,
+\[
+ C(D_q-P_1)=F(D_q-P_W)+G(D_q-P_R)
+                +G(P_R-P_W)+C(P_W-P_1).
+\]
+By Proposition~\ref{normbound} the two dyadic restrictions of
+$F$ have $U^3$ norm $\ll M^{-1.65\cdot10^{-5}}\log M\le Y^{-c}$
+for large $Y$. Apply Proposition~\ref{raw} to both, normalizing
+the coefficients by $Y^{o(1)}$ where needed. Replacing the length
+$M$ by $2M$ in the second dyad is allowed by \eqref{lengths}
+and the range for $p_0$. This deals with $F D_q$.
+
+For $F P_W$, a character of conductor $d$ mod $q$ is a
+combination of at most $d\tau(q)$ residue indicators with coefficients
+of modulus at most one, by detecting coprimality and expanding
+the inducing character. Each indicator costs one in additive Fourier
+$\ell^1$. By \eqref{modelprops}, also valid after a logarithmic
+loss for interval cuts, the sum against $F$ is at most
+$Y^{o(1)}dM R^{-1/2}$. There are at most $W\tau(q)$ characters
+in the projection. The total cost is
+$Y^{o(1)}MN W^2 R^{-1/2}$, which saves a power.
+
+For $G(P_R-P_W)$ and for $C(P_W-P_1)$ with conductor above
+$(\log Y)^B$, use the multiplicative large sieve in the form
+\cite[Lemma 9.1]{L}. On a conductor dyad of size $D$ the bound is
+\[
+ \Theta\log Y\left(\frac{MN}{D}+\sqrt{MN}D+
+                      M\sqrt N+N\sqrt M\right),
+\]
+with $\Theta=Y^{o(1)}$ for $G$, and $\Theta=(\log Y)^{O(1)}$
+for $C$ by divisor moments.
+To see this bound, let $f_1,f_2$ be the two sequences and
+$\|f_1\|_2^2\le\Theta M$, $\|f_2\|_2^2\le\Theta N$ with counting
+measure. Write $q=dj$ for a conductor $d\sim D$. For fixed $j$
+absorb $(n,j)=1$ and $(m,j)=1$ into the coefficients, and extend
+the absolute sum over all primitive characters of conductor $d$.
+Using $\varphi(dj)\ge\varphi(d)\varphi(j)$, Cauchy--Schwarz and
+the multiplicative large sieve give at most
+\[
+ \frac{\Theta\sqrt{MN}}{D\varphi(j)}
+             O\left(\sqrt{(D^2+M)(D^2+N)}\right).
+\]
+Sum over $j\le Y^2$ using $\sum 1/\varphi(j)\ll\log Y$.
+
+In the first case $D\gg W$, and
+in the second choose $B$ sufficiently large. For the remaining
+nonprincipal characters, write $q=dj$ and use \eqref{sw} with
+$k=d$. The principal term cancels against the inducing primitive
+character, giving a bound $O_{A'}(dN\tau(j)^{B_1}(\log N)^{-A'})$
+for its sum against $\xi$. Sum over $m$, over at most $d$ characters
+per $d,j$, and with weight $1/\varphi(dj)$. The costs beyond $MN$
+are powers of logarithms since $d\le(\log Y)^B$ and
+$\sum_{j\le Y^2}\tau(j)^{B_1}/j\ll(\log Y)^{O(1)}$.
+This suffices by taking $A'$ large.
+
+\subsubsection*{The rational phases}
+For $G(D_q-P_R)$ we give the margins required by the choice of $R$.
+As in \cite[Section 9.3]{L}, expand the Ramanujan sums and sum
+by parts in $m$. There are at most $R^2$ phases, the smooth weight
+has supremum and total variation $O(T_0)$ by scaling the Schwartz
+kernel, and $\sum_y |C(y)|/y\ll Y^{o(1)}$. It suffices to bound
+\[
+ \sum_{\substack{q\sim Q\\(q,a)=1}}
+ \abs{\sum_n\xi_n\sum_{m\in I} e(hm/k)
+     (D_q(mn)-P_R(mn))}
+ \ll Y^{1.964}
+\]
+for each reduced fraction $h/k$, $1\le k\le R$, and interval
+$I\subset(M,4M]$ common to the moduli. Indeed
+$R^2T_0=M^{0.035}\le Y^{0.0351}$.
+
+Both terms vanish unless $(n,q)=1$. Their means in $m$ over a
+common period are both zero for $k\nmid q$ and equal to
+$q^{-1}e(ha\ov n/k)$ for $k\mid q$.
+In the first case the lifts of each residue modulo $q$ cancel.
+In the second case the additive character
+on units is a combination of characters induced from modulus $k$.
+All these characters have conductor at most $k\le R$, so that
+the projection preserves the complete average.
+In the $P_R$ term, after M\"obius inversion for coprimality, the
+period on multiples of each divisor of $q$ is at most $R^2$.
+Replacing this term by its mean times the number of integers in $I$
+therefore costs $O(R^3\tau(q)^2/\varphi(q))$ per $n,q$, admissible
+since $Y^{o(1)}NR^3\ll Y^{1.04}$.
+
+Write $q=zq'$ with $z$ its part supported on the primes of $k$.
+Since $z$ divides $f\,\operatorname{rad}(k)$, we have
+$z\le kY^{0.0001}$. For fixed $k$ the number of possible $z$ is
+$Y^{o(1)}$. Indeed for every fixed $\epsilon>0$,
+$\sum_{z\mid k^\infty}z^{-\epsilon}=\prod_{l\mid k,\ l\ {\rm prime}}
+(1-l^{-\epsilon})^{-1}\le Y^{o(1)}$, and we can take $\epsilon$
+arbitrarily small in the counting bound.
+
+Expand $D_q$ by additive characters. Take the representative of
+$i\bmod q$ with $-kq/2<l=ki-hq\le kq/2$. The zero term is
+precisely the mean. The other terms are
+\[
+ e(i a\ov n/q)\,\frac1q\sum_{m\in I} e(-lm/(kq)),
+\]
+with the second factor $O(k/|l|)$.
+Linearize the absolute values over $q$. Fix $z,l$ and a unit
+class of $n\bmod z$. The part of the phase modulo $z$ now depends
+only on $q$, and the part modulo $q'$ is
+$e_{q'}(a l\,\ov{zkn})$. There is an additional sparsity condition.
+Writing $g=(k,z)$, we must have
+\begin{equation}\label{sparse}
+                  g\mid l,\qquad hz q'\equiv-l\bmod k .
+\end{equation}
+Since $(h,k)=1$, this confines $q'$ to one residue class modulo
+$k/g$. In particular the numbers of available $n,q'$ are
+$O(N/z)$ and $O(Qg/(zk))$, respectively.
+Here $N/z$ and $Qg/(zk)$ tend to infinity by \eqref{lengths}
+and $z\le kY^{0.0001}$.
+
+Apply the trilinear bound of Bettin and Chandee
+\cite[Theorem 1]{BC} with the third variable fixed at one and
+the two sequences on $zkn$ and $q'$. Their ambient dyadic lengths
+are $O(zkN)$ and $O(Q/z)$, whose product is $O(kNQ)$
+and dominates $|al|$. Indeed $|l|\ll kQ$ and $a$ is fixed.
+The coprimality condition in that theorem is $(zkn,q')=1$.
+It is equivalent here to $(n,q')=1$, since $(zk,q')=1$.
+For fixed $z,l$ and the class of $n$ modulo $z$, the other
+restrictions and the coefficient of the geometric sum depend on
+$q'$ alone. The support counts bound the product of
+coefficient norms by
+\[
+ Y^{o(1)} \frac{k}{|l|}\sqrt{\frac{g}{k}}\frac{\sqrt{NQ}}z .
+\]
+In the present range
+\[
+ k\le Y^{0.01001},\qquad \max(zkN,Q/z)\ll Y^{1.0202},\qquad
+ kNQ\ll Y^{2.0101}.
+\]
+After extracting the factor $Y^{o(1)}(k/|l|)\sqrt{g/k}/z$
+we obtain the upper bound
+\[
+ Y^{1+\lambda/24}
+  \left(Y^{2.0101\cdot7/20+1.0202/4}
+         +Y^{2.0101\cdot3/8+1.0202/8}\right)
+ \ll Y^{1.9587}.
+\]
+The $z$ possible classes of $n$ cancel the denominator $z$.
+Sum over $0<|l|\ll kQ$ with $g\mid l$, gaining the factor
+$1/g$ in the harmonic sum. Thus the cost for fixed $z$ is
+$\ll Y^{1.9587+o(1)}\sqrt{k/g}$. Summing over $z$ gives
+$O(Y^{1.964})$, since $1.9587+0.01001/2<1.964$.
+This proves the phase bound. In particular the total contribution
+of $G(D_q-P_R)$ is $\ll Y^{1.964+0.0351+o(1)}=Y^{1.9991+o(1)}$.
+Together with the preceding estimates this proves \eqref{centralbound}.
+\end{proof}
+
+\section[Proof of Theorem 1.1]{Proof of Theorem~\ref{main}}\label{primes}
+We spell out how the length assumptions replace the ones in
+\cite[Sections 10--12]{L}. Take
+\[
+ \eta=10^{-8},\qquad \theta=1.01\cdot10^{-8},\qquad
+ \delta=1.02\cdot10^{-8},\qquad
+ \eta<\theta<\delta<\lambda/48=1/(96\,000\,000).
+\]
+More generally, for any fixed $0<\eta<1/96{,}000{,}000$,
+choose $\theta,\delta$ strictly between $\eta$ and $\lambda/48$
+in the indicated order. The inequalities below have the same
+margins except for the positive gaps between these parameters.
+For $x<y\le2x$ put $Y=\sqrt x$. Work with
+$\tfrac12Y(\log x)^{-B_0}\le Q\le x^{1/2+\theta}$.
+An error is negligible here if its sum of absolute values over
+$q\sim Q$, $(q,a)=1$, is $O_{a,A,B_0}(x(\log x)^{-A})$ for
+each $A$, uniformly in $y$.
+
+\subsection{Rough factors and the unbalanced input}
+We follow the prime decomposition of
+\cite[Sections 8--10]{B} and \cite[Sections 10--12]{L}.
+Let $z=x^{0.16}$, $z_0=\exp(\log x/(\log\log x)^3)$ and
+$H_0(n)=\ind_{n>1,\ P^-(n)>z}$, where $P^-$ denotes the least
+prime factor and $P^-(1)=\infty$. The convolution logarithm
+$\sum_{j=1}^6(-1)^{j-1}H_0^{*j}/j$ agrees with the prime
+indicator on $(x,2x]$ except at prime powers. This follows from
+the Euler product for $\ind_{\{1\}}+H_0$ and $z^7>2x$.
+A product $w\asymp x$ costs at most
+$\tau(|w-a|)+O(\log x)$ in total absolute discrepancy, so
+higher powers have negligible cost.
+
+Subdivide the factors into dyadic intervals and then boxes of
+relative widths $(\log x)^{-B}$, with $B$ large depending on
+the required saving. The number of boxes is a power of $\log x$.
+Conditions on monomials, including ordering and total product,
+can be imposed by discarding boundary boxes. Indeed at fixed other
+variables a boundary restricts one coordinate to relative length
+$O((\log x)^{-B})$, and all scales are at least $x^{0.16}$.
+Thus only $O(x(\log x)^{-B+O(1)})$ tuples are affected, by summing
+reciprocals of the remaining factors. For any $T_*$ deleted tuples
+of products $w\asymp x$, with multiplicities bounded by $\tau(w)^C$
+for fixed $C$, the total loss is at most
+\[
+                       \sqrt{x T_*}(\log x)^{O_C(1)} .
+\]
+This follows by Cauchy--Schwarz on tuples and then on integers
+using fixed moments of $\tau(w)$ and $\tau(|w-a|)$.
+Hence the boundary loss is negligible, and larger logarithmic
+savings can absorb the number of retained boxes.
+
+The product of any nonempty group of coordinates gives bounded
+coefficients satisfying \eqref{sw}. Indeed the number of prime
+factors is bounded. Write one coordinate as $p v$, where $p>z$
+is its least prime factor. With $v$ and the other coordinates
+fixed, $p$ runs through the primes in an interval, including the
+condition $p\le P^-(v)$. If the product $w'$ of the remaining
+parts has a common prime with $jk$ in \eqref{sw}, both counts
+vanish. Otherwise for $k$ at most a fixed power of $\log N$ apply
+Siegel--Walfisz on this prime interval, omitting at most $\tau(j)$
+primes dividing $j$. All nonempty prime intervals have upper
+endpoint at least $z$. There are $O(N/z)$ choices of $w'$ with
+bounded multiplicities and $\sum 1/w'\ll\log N$. For larger $k$
+use bounded multiplicity and $1/\varphi(k)\ll k^{-1/2}$, choosing
+the logarithmic cutoff large enough.
+
+\subsubsection*{Lowering a sifting threshold}
+Within retained boxes we may replace any selected $H_0$ by
+$\ind_{P^-(n)\ge z_0}$ at negligible cost. Make the changes one
+at a time. For each difference write the coordinate as $p v$ with
+$z_0\le p\le z$ prime and $p\le P^-(v)$. Divide $p$ into dyads
+$p\sim N_1$ and then intervals of relative width $(\log x)^{-B'}$.
+For fixed remaining variables, including $v$, ambiguous intervals
+for $p\le P^-(v)$ or the coordinate endpoints cost
+$O(N_1(\log x)^{-B'}+1)$ integers in the dyad.
+The remaining tuples number $O((x/N_1)(\log x)^{O(1)})$,
+so the preceding deletion estimate applies with $B'$ sufficiently
+large. This also covers earlier replacements, since multiplicities
+are still divisor bounded.
+
+The retained sum now has as its short sequence the primes in a
+subinterval of $(N_1,2N_1]$, satisfying the Siegel--Walfisz
+condition at scale $N_1$. The long sequence groups all other
+parts and is bounded by a fixed higher divisor function.
+Apply Fouvry--Radziwi\l\l\ \cite[Corollary 1.1(iii)]{FR} on each
+dyadic modulus range. The product is already in $(x,2x]$,
+so inserting that restriction changes nothing. On nonempty
+dyads of lengths $M_1,N_1$ we have $M_1N_1/2\le x\le4M_1N_1$.
+The size tests with $\epsilon=10^{-4}$ hold since
+\[
+ \exp((\log x)^\epsilon)\le z_0/2\le N_1\le x^{0.16},
+ \quad 0.16<101/630-\epsilon,\qquad
+ 0.5+\theta<53/105-\epsilon.
+\]
+Also $1\le |a|\le(x/4)^{\epsilon/1000}$ for large $x$.
+
+\subsection{At most three intervals}
+The argument for three intervals follows \cite[Section 9]{B} and
+\cite[Section 11]{L}, using the treatment of composite moduli
+in \cite{I3} and the correlations of \cite[Section 20]{M}.
+For one or two coordinates, and for three whose maximum scale is
+$\ll x^{0.41}$, lower all thresholds. Expand
+$\ind_{P^-(n)\ge z_0}$ by inclusion-exclusion, retaining only
+square-free divisors $d_i\le x^{10^{-6}}$ with primes below $z_0$.
+The reciprocal sum of the omitted divisors in one coordinate is
+\[
+ \le e^{-10^{-6}(\log\log x)^3}
+       \prod_{p<z_0}(1+p^{-1+1/\log z_0})
+ \ll e^{-10^{-6}(\log\log x)^3}(\log x)^{O(1)} .
+\]
+Counting multiples and using the deletion estimate with divisor
+multiplicities handles the discarded terms. In the retained sum
+we may suppose $(q,\prod_i d_i)=1$, as otherwise both terms vanish.
+Divide the intervals by $d_i$ and use the class
+$b=a\ov{\prod_i d_i}\bmod q$.
+
+One interval costs $O(1+\tau(q)/\varphi(q))$ by counting and
+M\"obius inversion. For $j=2,3$, let $T_i$ be the divided scales
+and let $G_i(h)$ be the sum of $e_q(-hn)$ over the $i$-th interval.
+Use the complete sum
+\[
+ F_q(\mathbf h;b)=
+ \sum_{b_1\cdots b_j\equiv b\bmod q} e_q(\mathbf h\cdot\mathbf b),
+\]
+over residue tuples. Fourier inversion gives the discrepancy as
+\begin{equation}\label{completeinterval}
+ \frac1{q^j}\sum_{\mathbf h\bmod q}\prod_i G_i(h_i)
+ \left(F_q(\mathbf h;b)-\frac{\prod_i\mathfrak c_q(h_i)}{\varphi(q)}\right).
+\end{equation}
+If any $h_i=0$ the bracket vanishes by summing the other units
+freely. For centred nonzero $h$ we have
+$|G_i(h)|\ll\min(T_i,q/|h|)$, $|\mathfrak c_q(h)|\le(h,q)$.
+The Ramanujan term therefore costs $q^{-1+o(1)}$.
+For $j=2$, the Weil bound for Kloosterman sums \cite[Corollary 11.12]{IK} gives
+$|F_q|\le\tau(q)q^{1/2}(h_1,h_2,q)^{1/2}$, so the total is
+$O(q^{1/2+o(1)})$ by summing over common divisors. Both results
+save a power after summing over moduli and the $d_i$.
+
+For $j=3$, omit moduli with powerful part $f>x^{0.001}$ before
+divisor expansion, as in Section~\ref{central}. Write $q=fr$ and
+order the divided scales $T_1\le T_2\le T_3$, so
+$T_3\ll x^{0.41}$ and $T_1 T_2\ll x^{2/3}$. Fix signs and dyadic
+ranges $|h_i|\sim H_i$ starting at $H_i=1/2$. Set
+$B_i=\min(T_i,q/H_i)$ and $\zeta_i=H_i B_i/q$.
+For the square-free $r$, specify at each prime which frequencies
+vanish there, giving $x^{o(1)}$ patterns. Let $D$ be the product
+of primes at which at least one vanishes, $g$ that of primes at
+which all vanish, and $d'_i=(r,h_i)$. At a prime $p\mid D$,
+one, two or three zeros give local factors $1,-(p-1),(p-1)^2$
+respectively. At $m=r/D$ the remaining factor is
+\[
+ m\,{\rm Kl}_3(b\,\ov{(fD)^3}h_1 h_2 h_3;m),\qquad
+ {\rm Kl}_3(t;m)=m^{-1} F_m((1,1,1);t),
+\]
+by CRT. Use $|F_f|\le f^2$ and $|{\rm Kl}_3(t;m)|\le3^{\omega(m)}$
+for units by Deligne and CRT, as in \cite[Lemma 20.1]{M}.
+Thus $|F_q|\le x^{o(1)}qfg$. The count of multiples of $d'_i$
+and $g/\prod d'_i\le1/D$ give a bound
+$x^{o(1)}qf D^{-1}\prod_i\zeta_i$, sufficient for $D>x^{0.01}$.
+
+Otherwise $m\ge x^{0.488}$ for large $x$. Fix $h_3\bmod f$,
+leaving the $f$-factor dependent only on $h_1,h_2$. Group
+$l=|h_1 h_2|$, $k=|h_3|$, and write $J=H_1 H_2$, $Z=H_3$.
+After the preceding normalizations the sum to estimate has the form
+\[
+ \left|\sum_{\substack{J<l\le4J,\, k\sim Z\\(lk,m)=1}}
+       A_l C_k {\rm Kl}_3(tlk;m)\right|
+ \ll x^{o(1)}JZ\left(Z^{-1/2}+m^{1/4}J^{-1/2}+m^{-1/4}\right)
+\]
+with $(t,m)=1$, $|A_l|\ll\tau(l)$, $|C_k|\ll1$.
+For $J<2$ use the pointwise bound. Otherwise apply Cauchy--Schwarz
+in $l$ and majorize the $l$-range after squaring by smooth
+nonnegative cutoffs at $J,2J$. The diagonal uses the pointwise
+bound. For $k\ne k'$ use \cite[Lemma 20.2]{M} with $s=m$ and
+$r_1=r_2=1$ to bound the correlation by
+$x^{o(1)}(1+J/m)\sqrt{m(k-k',m)}$.
+The gcd square roots sum to $O(x^{o(1)}Z^2)$ by counting nonzero
+differences divisible by each divisor of $m$. This gives the
+displayed estimate on taking square roots.
+
+Sum over at most $f$ classes. Using
+$\zeta_i/\sqrt{H_i}\le\sqrt{T_i/q}$ and $m\le q$, the resulting
+contribution to \eqref{completeinterval} is bounded by
+\[
+ x^{o(1)} q f^2 g
+ \left(\sqrt{T_3/q}+\sqrt{T_1T_2}/q^{3/4}+m^{-1/4}\right)
+       \ll q x^{-0.028},
+\]
+since $f^2g\le x^{0.012}$ and $q\ge x^{1/2-o(1)}$.
+Together the ranges cost $O(q x^{-0.008})$ per divided box.
+The total $O(Q^2 x^{3\cdot10^{-6}-0.008})$ is negligible.
+
+\subsection{Noncentral partitions}
+For a group of three blocks of scales $K,L',M'$ let
+$k,l,m'$ denote their base-$x$ logarithms, $s'=k+l$ and
+$\vartheta=\log_x Q$. Here $KL'M'\asymp x$ and each block
+is nonempty. We apply the following tests only for
+$s'>0.5+\delta$, so $s'-\vartheta\ge\delta-\theta$ up to
+$O(1/\log x)$ from dyadic scales. Take a fixed
+$0<\epsilon<(\delta-\theta)/100$.
+\begin{enumerate}
+\item[(i)] For $s'\le 0.565$ put the larger block first.
+We have $L'\le K\le(KL')^{3/4}$ after ordering the actual
+scales, because $l\ge0.16+O(1/\log x)>s'/4$.
+Also $0.565<4/7-\epsilon$ and
+$1/2-\epsilon/2<\vartheta<127/224-10\epsilon$ for large $x$.
+Apply \cite[Lemma 8.6]{M}.
+\item[(ii)] When $L'$ is a single coordinate, lower its sifting
+threshold. If $3k-l+\vartheta<0.99$ and $k-l+2\vartheta<0.99$,
+the bounds $K^3Q<L'x^{1-\epsilon}$ and $KQ^2<L'x^{1-\epsilon}$
+hold. Apply \cite[Lemma 8.5]{M} to this interval.
+\item[(iii)] When $k+\vartheta<0.97$, $s'+\vartheta/7<0.68$
+and $s'+3l+\vartheta<1.77$, apply \cite[Proposition 8.3]{M}.
+Indeed $0.68<153/224-10\epsilon$ and $1.77<57/32-10\epsilon$.
+The upper bound $Q<x^{7/10-\epsilon}$ is clear and the
+logarithmic lower bound follows by taking the saving exponent
+in that proposition larger than $B_0+2$.
+\end{enumerate}
+In (i) and (iii) both designated blocks have all prime factors
+larger than $z_0$ and the first satisfies \eqref{sw}.
+In each case the discrepancy is negligible.
+
+Write $t_1\ge\cdots\ge t_j$ for the base-$x$ logarithms of the
+coordinates. Each exceeds $0.16$ and their sum lies in
+$[1,1+\log_x2]$. For three coordinates with $t_1>0.41$ take
+$(k,l)=(t_3,t_1)$. Then $t_3\le0.295+o(1)$, $s'\ge0.58$,
+$3k-l\le 0.475+o(1)$ and $k-l\le-0.115+o(1)$, giving (ii).
+
+For four coordinates split $(1,4)\mid(2,3)$. If the larger side
+exceeds $0.5+\delta$ but is at most $0.565$, use (i).
+Since $t_2+t_3\le 0.56+o(1)$, only the first side can exceed
+$0.565$, in which case $t_4\le0.218$ and $t_1\ge0.347$. Use (ii)
+with $(k,l)=(t_4,t_1)$.
+
+For five coordinates split $(1,2)\mid(3,4,5)$. The first side
+is at most $0.52+o(1)$, so use (i) if it exceeds $0.5+\delta$.
+If the second exceeds $0.5+\delta$, use (iii) with
+$k=t_3+t_4$, $l=t_5$, as $s'\le0.6+o(1)$,
+$l\le0.2+o(1)$ and $k\le0.44+o(1)$.
+For six use $(1,2,3)\mid(4,5,6)$, with the larger side at most
+$0.52+o(1)$, and use (i) there if needed, grouping two coordinates
+against one. All comparisons involve only monomials as required.
+
+\subsection{Central boxes and endpoints}
+Every partition still under consideration has at least two
+coordinates on each side,
+and both products are between $x^{1/2-\delta}$ and $x^{1/2+\delta}$.
+Choose the side of larger product scale, using box endpoints so
+that the choice is common to the box. Take one coordinate as $u$,
+the rest of this side as $v$, and the other side as $n$.
+After dyadic subdivision into a bounded number of pieces we have
+\[
+ M=UV\gg Y,\quad M\ll Y^{1+2\delta},\quad MN\asymp Y^2,\quad
+ \min(U,V)\gg x^{0.16}.
+\]
+The constants in $\gg,\ll$ absorb endpoint ratios, including
+ties. In particular $(0.5+\delta)\cdot0.3<0.16$ gives
+$\min(U,V)\ge M^{0.3}$ for large $x$. Since $Q/Y\le Y^{2\theta}$
+and $2\delta<\lambda/24$, the length conditions \eqref{lengths}
+hold. The $n$ coefficients satisfy \eqref{sw}, so
+\eqref{centralbound} proves negligibility for every such box.
+
+\subsubsection*{Maximal estimate}
+This gives the dyadic discrepancy estimate for primes. Replacing
+the coprime average by $(\pi(y)-\pi(x))/\varphi(q)$ costs at most
+$\tau(q)/\varphi(q)$ per modulus. Apply the classical
+Bombieri--Vinogradov theorem for the smaller moduli, taking
+$B_0$ sufficiently large, and sum dyads. As in
+\cite[Section 12]{L}, use a grid of $(\log x)^{A+O(1)}$
+endpoints with mesh at most $x(\log x)^{-A-4}$ and increase
+the logarithmic saving at each grid point accordingly.
+Monotonicity bounds the interpolation error by the increment
+of the main term, whose sum over moduli is acceptable. This puts
+the maximum over $x<y\le2x$ inside the modulus sum.
+For a global upper endpoint $X$, discard the initial range
+$y\le X(\log X)^{-A-5}$ by counting all integers in the progressions.
+On the remaining dyads $x\gg X(\log X)^{-A-5}$,
+$X^{1/2+\eta}\le x^{1/2+\theta}$ for large $X$. This proves the
+first estimate in Theorem~\ref{main}. Partial summation and the
+prime number theorem give the second one. Higher prime powers cost
+$O(X^{1/2+o(1)})$ by the divisor bound on the difference from $a$,
+apart from a possible fixed prime power equal to $a$, costing
+$O_a(X^{1/2+\eta})$. This completes the proof of
+Theorem~\ref{main}.\hfill$\square$
+
+\appendix
+\section{The determinant estimate with Pei's bilinear bound}\label{short}
+The gain from Proposition~\ref{columnprop} can be isolated
+by retaining the convolution bounds and the amplification parameters
+in \cite{L}. This already gives \eqref{primebound} with
+$\eta=2^{-5000}$ and does not use Sections~\ref{graph}--\ref{central}.
+
+Take exactly the parameters of \cite[Sections 4 and 9--12]{L}
+with the following two substitutions. Use $U^3$ wherever the raw
+estimate there requires $U^7$, and use $c_3$ in place of $c_7$
+in all parameter choices in Section 9 there. Retain the ambient field
+size for $s=7$, use $\gamma=1/5$, $b_0=10^{-7}$, and invoke
+\cite[Proposition 6.1]{L} only up to $j=3$. Its proof at this
+stage invokes \cite[Theorem 1.2 and Appendix C]{P} with three
+functions. In Li's notation it gives
+\[
+ c_2=2\cdot10^{-8}>2^{-26},\qquad
+ c_3=\frac{c_2}{2^{11} A_1}.
+\]
+The replacement in Section 4 is justified directly from
+Proposition~\ref{columnprop}. Here $c=c_3/2$ and the original
+$\lambda=2^{-27}c$ is used. In Section 4.6 of \cite{L} we may take
+$H_1=L^{60}$, $V_1=LM/3$, $W_1=3M$ as above, with the original
+$L=Y^\lambda$. All parameter bounds hold, in particular
+$60\lambda<10^{-7}$. One function with the given $U^3$ bound
+suffices since the second has norm at most one.
+Taking $U=Y^{c/2}$ in \eqref{columnbound}, the zero mode is bounded
+by $Y^{2-c/2+o(1)} O(H_1^6)$, since $d\le H_1$,
+$W_1/V_1\le H_1^2$ and $m\le H_1$. Thus the $L^{40}$
+parameter choices in \cite[Section 4.6]{L} are harmless,
+as $400\lambda<c/2$ and $40\lambda<10^{-5}$.
+The unaltered final conversion gives $\eta=2^{-56} c_3$.
+
+For reproducibility $A_1$ can be bounded entirely by integers.
+In \cite[Section 3.2]{L} take $t_1=6$, $P_1=8192$,
+$\rho_6=P_1$, $\rho_{k-1}=3\rho_k+3$, $D_0=0$. For $1\le k\le6$
+compute
+\begin{align*}
+ S_k&=k(k+1)/2,\quad n_k=k(S_k+2),\quad
+ J_k=S_k(2k-1)^2,\quad G_k=\prod_{l=k}^{n_k-1}\left(2+\binom l{k-1}\right),\\
+ L_k&=1+2^{k-1}G_k(6\rho_k+3D_{k-1}+8),\qquad
+ D_k=2+kJ_k L_k .
+\end{align*}
+The bit lengths of $100k(S_k+1)(k+J_k)L_k$ are respectively
+$36,67,205,680,1968,4890$ and $D_6$ has bit length $4879$.
+Taking the maximum of the former integers and $3D_6+2P_1+5$
+gives $A_1<2^{4890}$. Hence $\eta>2^{-4983}>2^{-5000}$.
+
+\section{An entropy bound for gluing cubes}\label{entropy}
+A projection argument gives a variant of the cube estimate
+in \cite[Lemma 3.2]{P}. In the original order-seven argument of
+\cite{L} it gives the increment $2^{-2^{250}}$. This is smaller
+than the increment obtained by Pouly in \cite{Shifts}. The point
+of the argument is the dependence of the gluing exponent on the
+face dimension. It uses no estimates from the main text.
+
+Let $F$ be a partial map on a finite abelian group with values in
+an abelian group. For $l\ge k\ge1$ write $p_l$ for the probability
+that a random $l$-cube with uniform base $m$ and independent uniform
+increments $t_1,\ldots,t_l$ lies in its domain and has vanishing
+alternating sum on every $k$-face. Call these cubes admissible.
+For $I\subseteq [l]$, $|I|=k-1$, form
+\[
+ V_I(m)=\sum_{J\subseteq I}(-1)^{|J|}
+                         F\left(m+\sum_{j\in J}t_j\right).
+\]
+Ignore undefined vectors. If $p_l>0$, we obtain the following bound
+\begin{equation}\label{glue}
+       p_{l+1}\ \ge\ \frac{p_l^2}{4}
+                 \left(\frac{p_l}{2l}\right)^{l/(l-k+1)} .
+\end{equation}
+
+For each $a\in[l]$ group the coordinates with $a\notin I$ in a
+single vector $V^{(a)}$. Fix all increments except $t_a$.
+On admissible cubes $V^{(a)}(m)=V^{(a)}(m+t_a)$,
+and the two bases are independent uniform before conditioning
+on admissibility. If $\pi_a(v)$ denotes the mass of a defined
+value at a uniform base, the probability of an admissible cube
+with $\pi_a(V^{(a)}(m))<p_l/(2l)$ is at most
+$\sum_{\pi_a(v)<p_l/(2l)}\pi_a(v)^2\le p_l/(2l)$.
+Deleting all these exceptional events retains probability at
+least $p_l/2$ over bases and increments.
+
+Now fix all increments. The set $\mathcal V$ of retained full
+vectors has projections of cardinality at most $2l/p_l$ onto
+each group avoiding $a$. Every coordinate belongs to exactly
+$l-k+1$ projections. Thus Shearer's inequality \cite{Shearer} gives
+\[
+                |\mathcal V|\le(2l/p_l)^{l/(l-k+1)} .
+\]
+For a proof take a uniform vector on the nonempty set. Write
+each projected entropy by the chain rule in one fixed ordering
+of the coordinates. Reducing the conditioning only increases
+each conditional entropy, so the sum is at least $l-k+1$ times
+the full entropy $\log|\mathcal V|$. The entropy of each
+projection is at most the logarithm of its cardinality.
+
+By Cauchy--Schwarz over vectors and then over increments,
+the probability that two independent bases with common increments
+are retained with identical full vectors is at least the right
+side of \eqref{glue}. This gives an admissible $(l+1)$-cube.
+Indeed $V_I$ on each old cube is invariant under translation by
+any subset of complementary increments, by its face identities.
+All new faces therefore have zero alternating sum. The difference
+of the bases is an independent uniform new increment.
+
+As $2+l/(l-k+1)\le 3l/(l-k+1)$, we obtain
+\[
+ p_{n_k}\gg_k p_k^{\widetilde G_k},\qquad
+ \widetilde G_k=3^{n_k-k}\binom{n_k-1}{k-1},\qquad
+ n_k=k(k(k+1)/2+2).
+\]
+This application only needs $\widetilde G_k$ to be a valid growth
+exponent. In particular it need not be smaller for every small $k$.
+Use it in \cite[Lemma 3.4 and Appendix C]{P}. The inequality
+$L>\widetilde G_k\eta$ there ensures that the excluded cubes of
+proportion $O_k(X^{-L\varepsilon})$ cannot exhaust those furnished
+by the growth estimate. The other hypotheses and proof are unchanged.
+
+Write $A'_j$ for the constants of \cite[Section 3.2]{L} with this
+choice of growth exponents. With $t_j=\binom{2^{2^j}}2$ the first
+bound in \cite[Lemma 3.4]{L}, obtained by iterating the recursion,
+gives
+\begin{equation}\label{fallback}
+ \lgx A'_j\le \lgx(1000t_j^7)+6t_j+
+ \sum_{k=1}^{t_j}(7+5\lgx k+k+\lgx\widetilde G_k).
+\end{equation}
+For $k\le t_5<2^{63}$ we have $n_k\le3k^3$ and $\lgx n_k\le191$.
+Using $\lgx 3<8/5$ gives
+$\lgx\widetilde G_k\le\tfrac45 k^3+k^2+193k$.
+By $\sum_{k\le t}k^3=t^2(t+1)^2/4$, $t_5+1\le2^{63}$ and
+$t_j+1\le2^{31}$ for $j\le4$, this yields
+\[
+ \lgx A'_5\le\tfrac45\,2^{250}+2^{195},\qquad
+                    \lgx A'_j\le2^{125}\quad(1\le j\le4).
+\]
+Indeed the remaining polynomial terms in \eqref{fallback}
+are bounded by summing $k^2+194k+322$ and adding the initial
+terms. Applying \cite[Appendix A]{L} with the same $c_2$ as there,
+\[
+ \lgx(1/\eta_{\rm out})<
+      157+\sum_{j=1}^5(6-j)\lgx A'_j<2^{250}.
+\]
+This proves the asserted bound for the order-seven argument.
+
+\section*{AI declaration}
+William Zhou supplied the question and the papers of Li and
+Pouly~\cite{L,B}. OpenAI Codex (GPT-6) generated the arguments,
+text and finite checks and helped with the literature search.
+The asymptotic claims have not been independently verified.
+
+\begin{thebibliography}{99}
+
+\bibitem{BC}
+S.~Bettin and V.~Chandee, \emph{Trilinear forms with Kloosterman fractions},
+Adv. Math. \textbf{328} (2018), 1234--1262. \arxref{1502.00769v1}.
+
+\bibitem{Bom}
+E.~Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965),
+201--225.
+
+\bibitem{BFI}
+E.~Bombieri, J.~B.~Friedlander and H.~Iwaniec,
+\emph{Primes in arithmetic progressions to large moduli},
+Acta Math. \textbf{156} (1986), 203--251.
+
+\bibitem{BFI2}
+E.~Bombieri, J.~B.~Friedlander and H.~Iwaniec,
+\emph{Primes in arithmetic progressions to large moduli. II},
+Math. Ann. \textbf{277} (1987), 361--393.
+
+\bibitem{BFI3}
+E.~Bombieri, J.~B.~Friedlander and H.~Iwaniec,
+\emph{Primes in arithmetic progressions to large moduli. III},
+J. Amer. Math. Soc. \textbf{2} (1989), 215--224.
+
+\bibitem{BFIc}
+E.~Bombieri, J.~B.~Friedlander and H.~Iwaniec,
+\emph{Some corrections to an old paper}, \arxref{1903.01371v1} (2019).
+
+\bibitem{Shearer}
+F.~R.~K.~Chung, P.~Frankl, R.~L.~Graham and J.~B.~Shearer,
+\emph{Some intersection theorems for ordered sets and graphs},
+J. Combin. Theory Ser. A \textbf{43} (1986), 23--37.
+
+\bibitem{DFI}
+W.~Duke, J.~Friedlander and H.~Iwaniec,
+\emph{Bilinear forms with Kloosterman fractions},
+Invent. Math. \textbf{128} (1997), 23--43.
+
+\bibitem{FR}
+\'E.~Fouvry and M.~Radziwi\l\l, \emph{Level of distribution of
+unbalanced convolutions}, Ann. Sci. \'Ec. Norm. Sup\'er. (4)
+\textbf{55} (2022), 537--568. \arxref{1811.08672v1}.
+
+\bibitem{Gow}
+W.~T.~Gowers, \emph{A new proof of Szemer\'edi's theorem},
+Geom. Funct. Anal. \textbf{11} (2001), 465--588.
+
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc. Colloq. Publ. \textbf{53}, American Mathematical
+Society, Providence, RI, 2004.
+
+\bibitem{L}
+R.~Li, \emph{Bombieri--Vinogradov up to $1/2+2^{-2^{319}}$
+with fixed residue classes}, \hexref{2612.09014v1} (2026).
+
+\bibitem{LN}
+R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed.,
+Encyclopedia Math. Appl. \textbf{20}, Cambridge University Press,
+Cambridge, 1997.
+
+\bibitem{M}
+J.~Maynard, \emph{Primes in arithmetic progressions to large
+moduli I. Fixed residue classes}, Mem. Amer. Math. Soc.
+\textbf{306} (2025), no.~1542. \arxref{2006.06572v2}.
+
+\bibitem{P}
+Z.~Pei, \emph{Higher Gowers uniformity of the primes with
+power savings}, \hexref{2612.08435v1} (2026).
+
+\bibitem{Poly}
+D.~H.~J.~Polymath, \emph{New equidistribution estimates of Zhang type},
+Algebra Number Theory \textbf{8} (2014), 2067--2199. \arxref{1402.0811v3}.
+
+\bibitem{B}
+B.~Pouly, \emph{Primes in a fixed residue class beyond the square root},
+\hexref{2612.08760v1}, revised as \hexref{2612.08760v2} (2026).
+
+\bibitem{Shifts}
+B.~Pouly, \emph{Three shifts in a bilinear Gowers estimate and
+primes in a fixed residue class}, \hexref{2612.09195v1} (2026).
+
+\bibitem{I3}
+\emph{Type-I$_3$ estimates for general moduli beyond $x^{1/2}$
+with a fixed residue class}, manuscript generated by Claude Opus 5.5,
+\href{https://runbolicarey.com/assets/ai4math/Claude_I3.pdf}{hosted by R.~Li} (2026).
+
+\bibitem{Vin}
+A.~I.~Vinogradov, \emph{The density hypothesis for Dirichlet
+$L$-series}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 903--934.
+
+\bibitem{Zhang}
+Y.~Zhang, \emph{Bounded gaps between primes},
+Ann. of Math. (2) \textbf{179} (2014), 1121--1174.
+
+\end{thebibliography}
+\end{document}

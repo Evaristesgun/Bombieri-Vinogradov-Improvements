@@ -1,0 +1,24 @@
+UTC 2026-12-27T17:08:14+00:00
+Python 3.11.5
+ZIP member: main.tex (only), byte-identical to source/main.tex
+ZIP bytes: 41536  Expanded bytes: 109520
+ZIP SHA256: a777f6469d89d68cd5c3b6b43725bdffce9dc1d83caf73b9a566618e399e97ea
+TeX SHA256: fb060bbe881aa60b35d2e30ba9fdaaf001339f0c31379721889821ff847c10d2
+Labels: 71 unique, 63 distinct keys used, none missing.
+Bibliography: 21 entries. Every citation resolves and every entry is cited.
+Fresh directory, command: pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+Pass 1 exit 0 stable aux/toc/out: initial
+Pass 2 exit 0 stable aux/toc/out: False
+Pass 3 exit 0 stable aux/toc/out: True
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.22)  27 DEC 2026 10:08
+Final log: no warnings, overfull or underfull boxes, missing glyphs or unresolved references.
+Title: Third-order uniformity and primes in a fixed residue class
+Author: William Zhou
+Pages: 27
+Page size: 612 x 792 pts (letter)
+Producer: pdfTeX-1.40.29
+JavaScript: no
+Encrypted: no
+Embedded fonts: 29 of 29
+PDF SHA256: 6d433573872aa83d655675a9eb44b52967431c4137c980b0d2cb9dcad80a498b
+PASS | Source, compilation, references and PDF checks only.

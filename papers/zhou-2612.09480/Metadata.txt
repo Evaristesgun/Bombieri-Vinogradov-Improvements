@@ -1,0 +1,33 @@
+Title
+Third-order uniformity and primes in a fixed residue class
+
+Contributor
+William Zhou
+
+MSC 2020
+Primary 11N13, 11N36. Secondary 11B30, 11L07.
+
+Keywords
+Bombieri-Vinogradov theorem, primes in arithmetic progressions, Gowers norms, bilinear forms
+
+Abstract (TeX)
+For a fixed nonzero integer $a$ we give an argument for the estimate
+\[
+  \sum_{\substack{q\le x^{1/2+10^{-8}}\\(q,a)=1}}
+  \max_{2\le y\le x}
+  \left|\pi(y;q,a)-\frac{\pi(y)}{\varphi(q)}\right|
+  \ll_{a,A} x(\log x)^{-A}
+\]
+for each $A>0$. We use the amplification of Pouly in the form
+corrected by Li. A Fourier expansion in the complementary column
+of a matrix of prescribed determinant separates the terms requiring
+additive uniformity from those admitting cancellation at an auxiliary
+prime. Only four linear forms remain in the zero mode. We estimate
+the resulting third-order Gowers average of a convolution by counting
+equal frequencies in a bipartite graph.
+
+AI declaration
+William Zhou supplied the question and the papers of Li and
+Pouly [12, 17]. OpenAI Codex (GPT-6) generated the arguments,
+text and finite checks and helped with the literature search.
+The asymptotic claims have not been independently verified.
