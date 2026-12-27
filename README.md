@@ -1,5 +1,7 @@
 # Bombieri–Vinogradov Improvements
 
+[![Lean](https://github.com/Evaristesgun/Bombieri-Vinogradov-Improvements/actions/workflows/lean.yml/badge.svg)](https://github.com/Evaristesgun/Bombieri-Vinogradov-Improvements/actions/workflows/lean.yml)
+
 A community-maintained record of **AI-assisted work that claims to push the level of distribution of the primes past $x^{1/2}$** in Bombieri–Vinogradov-type mean value theorems. For each entry we record the exact statement, which simplifying assumptions it uses, its declared AI involvement and verification status, and how it depends on or corrects the other entries.
 
 > [!WARNING]
@@ -12,12 +14,14 @@ A community-maintained record of **AI-assisted work that claims to push the leve
 - [The problem](#the-problem)
 - [Headline: fixed residue class, absolute values, all moduli](#headline-fixed-residue-class-absolute-values-all-moduli)
 - [How the pieces fit together](#how-the-pieces-fit-together)
+- [Formalization in Lean](#formalization-in-lean)
 - [Withdrawn and superseded](#withdrawn-and-superseded)
 - [Related AI-assisted results](#related-ai-assisted-results)
 - [Pre-AI landmarks](#pre-ai-landmarks)
 - [Candidates awaiting review](#candidates-awaiting-review)
 - [Open directions](#open-directions)
 - [Contributing](#contributing)
+- [Files in this repository](#files-in-this-repository)
 - [License](#license)
 
 ## The problem
@@ -59,6 +63,7 @@ with no restriction on how the moduli factor. The same bound is claimed for $\ps
 |---|---|---|---|---|---|
 | $1/2+\eta$, some $\eta>0$, not computed | B. Pouly, *Primes in a fixed residue class beyond the square root* — [Hexagon 2612.08760](https://hexagonmath.org/2612.08760v2) | v1 26 Dec 2026, v2 27 Dec 2026 | OpenAI Codex (GPT-6) | none | preprint; v2 is current |
 | $1/2+2^{-2^{319}}$ | R. Li, *Bombieri–Vinogradov up to $1/2+2^{-2^{319}}$ with fixed residue classes* — [Hexagon 2612.09014](https://hexagonmath.org/2612.09014v1) | 27 Dec 2026 | Claude Opus 5.5 | some parts | preprint |
+| $1/2+\eta$ for every $\eta<1/96\,000\,000$ (e.g. $1/2+10^{-8}$) | W. Zhou, *Third-order uniformity and primes in a fixed residue class* — [Hexagon 2612.09480](https://hexagonmath.org/2612.09480v1) | 27 Dec 2026 | OpenAI Codex (GPT-6.3 astra) | none | preprint; parts formalized in Lean ([below](#formalization-in-lean)) |
 
 <details open>
 <summary><b>Pouly — Hexagon 2612.08760</b></summary>
@@ -85,6 +90,20 @@ with no restriction on how the moduli factor. The same bound is claimed for $\ps
 </details>
 
 <details open>
+<summary><b>Zhou — Hexagon 2612.09480</b></summary>
+
+- **Claim.** Theorem 1.1: the display above for every fixed $0<\eta<1/96\,000\,000$, with the constant depending on $a, A, \eta$; in particular $\eta=10^{-8}$. The maximum is over the endpoint $2\le y\le x$; no condition on the factorization of $q$; the same bound for $\psi(y;q,a)-y/\varphi(q)$. The constant is ineffective (Siegel–Walfisz).
+- **What it changes, in the author's outline.** It keeps Pouly's amplification in Li's corrected form, including Li's free coefficient (Lemma 4.3). After the three Cauchy–Schwarz steps it expands in the coordinate of the complementary column parallel to $v$. The nonzero modes cancel at an auxiliary prime $P\approx Y^{1/5}$ (Lemma 4.1, Proposition 4.3). In the zero mode only the four original linear forms remain, bounded by a product of two $U^3$ norms (Proposition 2.1). This replaces the passage to eight forms and the $U^7$ norm. The $U^3$ uniformity of the convolution remainder is proved directly (Sections 6–8, a frequency-collision count in a bipartite graph) instead of through Pei's bilinear theorem.
+- **Where the exponent comes from.** A $U^3$ saving $Y^{-c}$ with $c=1.6\cdot10^{-5}$ (Proposition 8.4) gives amplification length $L=Y^{c/32}$ and the restriction $\eta<c/(32\cdot 24\cdot 2)=1/96\,000\,000$.
+- **Depends on.** Li, Hexagon 2612.09014 (amplification, convolution model, prime decomposition); Pouly, Hexagon 2612.08760 (prime decomposition); Bettin–Chandee (Section 10); Fouvry–Radziwiłł, Corollary 1.1(iii), and Maynard, Mem. AMS 306 (Section 11); the AI-written Type-I₃ manuscript (see [Candidates](#candidates-awaiting-review)) for composite moduli. Pei's bilinear theorem is used only in Appendix A, which gives the weaker $\eta=2^{-5000}$.
+- **AI and verification (as declared).** Hexagon record: *primarily AI-generated text*; *human understanding: no parts*. Provenance: W. Zhou supplied the question and the papers of Li and Pouly; OpenAI Codex (GPT-6.3 astra) generated the arguments, exposition and finite checks and helped with the literature search; "the asymptotic claims have not been independently verified". Python scripts check finite identities on sampled parameters. A Lean 4 project checks the exact algebra, Lemma 4.1, the Fourier identities of Section 7, the case analysis of Section 11 and all exponent inequalities, but **not** the analytic estimates or Theorem 1.1 (see [Formalization in Lean](#formalization-in-lean)).
+- **Versions.** v1, 27 Dec 2026, 27 pp. Source, PDF and checks in [`papers/zhou-2612.09480`](papers/zhou-2612.09480).
+- **License.** CC BY 4.0.
+- **Disclosure.** This entry was added by the repository maintainer, who is the author.
+
+</details>
+
+<details open>
 <summary><b>Shared input: Pei — Hexagon 2612.08435</b></summary>
 
 Z. Pei, *Higher Gowers uniformity of the primes with power savings*, [Hexagon 2612.08435](https://hexagonmath.org/2612.08435v1), 26 Dec 2026, 73 pp. Both headline papers use its bilinear estimate (Theorem 1.2), and Li's explicit exponent depends on the parameters in its Appendix C. Declared: mix of human-written and AI-generated text; ChatGPT and Codex used to develop and check arguments and draft the manuscript; some parts checked and understood by a human. **An error here would affect both headline entries.**
@@ -103,6 +122,7 @@ graph TD
   P1["Pouly v1: level 1/2 + η<br/>Hexagon 2612.08760v1 · 26 Dec"]
   LI["Li: level 1/2 + 2^(-2^319)<br/>Hexagon 2612.09014 · 27 Dec"]
   P2["Pouly v2: §2 count corrected<br/>27 Dec"]
+  ZH["Zhou: level 1/2 + η, η < 1/96 000 000<br/>Hexagon 2612.09480 · 27 Dec"]
   KF -.->|"hypothesis not established<br/>for products of primes"| W
   PEI --> P1
   BC --> P1
@@ -110,9 +130,44 @@ graph TD
   P1 --> LI
   PEI -->|"order-7 bilinear estimate<br/>sets the exponent"| LI
   LI -->|"Lemma 4.3"| P2
+  LI -->|"amplification, model,<br/>prime decomposition"| ZH
+  P1 -->|"prime decomposition"| ZH
+  BC --> ZH
+  T3 -->|"composite moduli"| ZH
+  PEI -.->|"Appendix A only"| ZH
 ```
 
-Solid arrows mean "is used by". The dashed arrow records why the earlier 0.50025 claim was withdrawn (see below).
+Solid arrows mean "is used by". The dashed arrow from the Kloosterman-fraction paper records why the earlier 0.50025 claim was withdrawn (see below); the dashed arrow into Zhou marks an input used only in an appendix.
+
+## Formalization in Lean
+
+The folder [`lean/`](lean) is a Lean 4 + Mathlib project for Zhou (Hexagon 2612.09480). Every
+proved result depends only on Lean's standard axioms. There is no `sorry` and no custom axiom.
+[`lean/AxiomCheck.lean`](lean/AxiomCheck.lean) prints the axioms behind 65 main results, and the
+[GitHub Actions workflow](.github/workflows/lean.yml) runs the build and that check.
+
+> [!IMPORTANT]
+> **Theorem 1.1 is stated in Lean, not proved.** Its proof needs results that Mathlib does not
+> have: Siegel–Walfisz, Bombieri–Vinogradov, the large sieve, the Weil and Deligne bounds, the
+> theorems of Bettin–Chandee, Fouvry–Radziwiłł and Maynard, Sections 4–12 of Li's paper, and
+> the paper's own asymptotic arguments. The formalization checks the parts of the proof that can
+> be checked in isolation. It is not evidence that the main theorem is true.
+
+| Part of the paper | Status in Lean |
+|---|---|
+| Theorem 1.1 (`π` and `ψ` forms) | stated precisely (`FixedClass.Theorem_1_1_pi`, `_psi`); not proved |
+| §§2–3, 5: complements, change of basis, cocycle (3.3), phase identity (3.4), boundary factorization | proved |
+| **Lemma 4.1** (local calculation) | **proved in full**: average `≤ 31/P` for every prime `P > 3` |
+| Lemmas 6.3, 8.1: root classes of a monic quadratic modulo `r^k` | proved |
+| §7: `U²` identity, identity (7.1), fixed-frequency identity and bound (7.2), anticollision (7.3) | proved |
+| §9: every exact identity and divisibility equivalence of the amplification | proved |
+| §11: the case analysis of the prime decomposition has no gaps; numerical hypotheses of the cited results | proved |
+| All exponent inequalities of §§4–11, the last step of Prop. 8.4, the ratio bounds of §9 | proved |
+| Appendix A: the integer computation (`A₁ < 2^4890`) | checked by the kernel |
+| Propositions 2.1 (incl. the two-`U³` bound (5.4)), 4.3, 7.1, 8.4, 9.1, 10.1; Lemmas 3.1, 4.2, 6.1–6.4, 8.2; the Weil step of Lemma 8.1; the reductions of Section 11 | not formalized |
+
+No error was found in the parts that were checked. Details, the module map and build
+instructions are in [`lean/README.md`](lean/README.md).
 
 ## Withdrawn and superseded
 
@@ -157,15 +212,15 @@ For context only. These are the human-written results the entries above are meas
 
 Items we know of but have not yet checked against the [inclusion criteria](#what-qualifies). Help is welcome.
 
-- **Claude Opus 5.5, *Type-I₃ estimates for general moduli beyond $x^{1/2}$ with a fixed residue class* (2026).** An AI-written manuscript cited by both Pouly (for the treatment of composite moduli) and Li. Pouly describes it as hosted by Runbo Li. No public link found yet.
+- **Claude Opus 5.5, *Type-I₃ estimates for general moduli beyond $x^{1/2}$ with a fixed residue class* (2026).** An AI-written manuscript cited by Pouly (for the treatment of composite moduli), Li and Zhou. Pouly describes it as hosted by Runbo Li. Zhou's bibliography gives the link <https://runbolicarey.com/assets/ai4math/Claude_I3.pdf> (not yet checked here).
 - **OpenAI, the companion to *Improved short gaps between primes* (2026).** arXiv 2612.03693 cites it as reporting distribution exponents $21/40$ for primes and $5253/10000$ for a minorant on structured moduli (its Corollary 2.19 and Proposition 2.22). To check: is any of these new, and for which moduli?
 
 ## Open directions
 
-- **A reasonable $\eta$.** Per Li, the size $2^{-2^{319}}$ comes entirely from Pei's bilinear estimate at Gowers order 7; every other loss is polynomial. A better explicit saving at order 7, or an argument that needs a lower order, improves the level directly.
+- **A reasonable $\eta$.** Per Li, the size $2^{-2^{319}}$ comes entirely from Pei's bilinear estimate at Gowers order 7; every other loss is polynomial. A better explicit saving at order 7, or an argument that needs a lower order, improves the level directly. Zhou (2612.09480) claims such a lower-order argument, at order 3, with $\eta<1/96\,000\,000$; its Propositions 2.1, 7.1, 8.4 and 9.1 are the places to check first.
 - **Independent checking.** Neither headline paper nor Pei's paper declares a fully human-checked proof. Section-by-section reviews (filed as issues, with page and line numbers) are among the most useful contributions.
 - **Uniform residue classes for all moduli.** The original Bombieri–Vinogradov statement with $1/2+\delta$ remains open.
-- **Formalization.** The existing Lean checks cover algebraic steps and exponent inequalities only. Lean projects on the classical theorem, such as [FLDutchmann/lean-bombieri-vinogradov](https://github.com/FLDutchmann/lean-bombieri-vinogradov) and [kimihiro64/bombieri-vinogradov](https://github.com/kimihiro64/bombieri-vinogradov), could be a starting point (see their READMEs for status).
+- **Formalization.** The Lean project in [`lean/`](lean) proves the finite and algebraic parts of Zhou's argument (above). The analytic estimates remain. Lean projects on the classical theorem, such as [FLDutchmann/lean-bombieri-vinogradov](https://github.com/FLDutchmann/lean-bombieri-vinogradov) and [kimihiro64/bombieri-vinogradov](https://github.com/kimihiro64/bombieri-vinogradov), could be a starting point for the inputs (see their READMEs for status).
 
 ## Contributing
 
@@ -206,6 +261,14 @@ Add one row to the right table and a details block like this:
 </details>
 ```
 
+## Files in this repository
+
+| Path | Content |
+|---|---|
+| [`papers/zhou-2612.09480/`](papers/zhou-2612.09480) | Zhou's paper: PDF, TeX source, Hexagon source package, metadata, a Chinese proof guide, an earlier draft, Python checks and build records. |
+| [`references/`](references) | Li (Hexagon 2612.09014v1, CC BY-SA 4.0) and Pouly (Hexagon 2612.08760v1, CC BY 4.0), unmodified. |
+| [`lean/`](lean) | The Lean 4 formalization described [above](#formalization-in-lean). |
+
 ## License
 
-The text of this repository is under the [MIT License](LICENSE). The listed papers keep their own licenses.
+The text and the Lean code of this repository are under the [MIT License](LICENSE). The listed papers keep their own licenses: Zhou and Pouly CC BY 4.0, Li CC BY-SA 4.0.
